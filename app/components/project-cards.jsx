@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "motion/react";
-function HackathonCard({imageSrc, projectName, languages, hackathon, githubLink, liveLink, description}){
+function HackathonCard({imageSrc, projectName, languages, hackathon, githubLink, description}){
   return (
     <motion.div initial={{ y: 10, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
@@ -25,18 +25,7 @@ function HackathonCard({imageSrc, projectName, languages, hackathon, githubLink,
               <path d="M15,3C8.373,3,3,8.373,3,15c0,5.623,3.872,10.328,9.092,11.63C12.036,26.468,12,26.28,12,26.047v-2.051 c-0.487,0-1.303,0-1.508,0c-0.821,0-1.551-0.353-1.905-1.009c-0.393-0.729-0.461-1.844-1.435-2.526 c-0.289-0.227-0.069-0.486,0.264-0.451c0.615,0.174,1.125,0.596,1.605,1.222c0.478,0.627,0.703,0.769,1.596,0.769 c0.433,0,1.081-0.025,1.691-0.121c0.328-0.833,0.895-1.6,1.588-1.962c-3.996-0.411-5.903-2.399-5.903-5.098 c0-1.162,0.495-2.286,1.336-3.233C9.053,10.647,8.706,8.73,9.435,8c1.798,0,2.885,1.166,3.146,1.481C13.477,9.174,14.461,9,15.495,9 c1.036,0,2.024,0.174,2.922,0.483C18.675,9.17,19.763,8,21.565,8c0.732,0.731,0.381,2.656,0.102,3.594 c0.836,0.945,1.328,2.066,1.328,3.226c0,2.697-1.904,4.684-5.894,5.097C18.199,20.49,19,22.1,19,23.313v2.734 c0,0.104-0.023,0.179-0.035,0.268C23.641,24.676,27,20.236,27,15C27,8.373,21.627,3,15,3z"></path>
             </svg>
             <h5 className="text-sm tracking-tighter">GitHub</h5>
-          </a> 
-          {liveLink &&
-          <>
-            <span className="text-sm tracking-tighter">|</span>
-            <a target="_blank" className="cardLink flex gap-0.5" href={liveLink}>
-              <svg width="20" height="20" viewBox="0 -960 960 960" fill="black" className="dark:fill-white" xmlns="http://www.w3.org/2000/svg">
-                <path d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"></path>
-              </svg>
-              <h5 className="text-sm tracking-tighter">Link</h5>
-            </a>
-            </>
-          }
+          </a>
           {hackathon.devpost && <span className="text-sm tracking-tighter">|</span> &&
           <>
             <span className="text-sm tracking-tighter">|</span>
@@ -146,8 +135,7 @@ export function PhysicsProjectCard(){
       date="June 2024 - July 2024"
       languages={[
         "https://img.shields.io/badge/javascript-yellow?logo=javascript&style=for-the-badge&logoColor=white",
-        "https://img.shields.io/badge/webgl-red?logo=webgl&style=for-the-badge&logoColor=white",
-        "https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white"
+        "https://img.shields.io/badge/webgl-red?logo=webgl&style=for-the-badge&logoColor=white&logoSize=auto",
       ]}
       githubLink="https://github.com/josephHelfenbein/physics-sandbox"
       liveLink="https://josephhelfenbein.github.io/physics-sandbox/"
@@ -164,7 +152,7 @@ export function MaterialProjectCard(){
       date="September 2024 - November 2024"
       languages={[
         "https://img.shields.io/badge/c++-00599C?logo=cplusplus&style=for-the-badge&logoColor=white",
-        "https://img.shields.io/badge/opengl-5586A4?logo=opengl&style=for-the-badge&logoColor=white"
+        "https://img.shields.io/badge/opengl-5586A4?logo=opengl&style=for-the-badge&logoColor=white&logoSize=auto"
       ]}
       githubLink="https://github.com/josephHelfenbein/material-viewer"
       description="A 3D desktop application for previewing PBR materials using OpenGL and C++. It features HDRI environments, image-based lighting, and PBR shading. Users can upload individual image textures, custom .mat files, or .zip files for material previewing, and save viewed materials in a custom .mat format for easy sharing."
@@ -180,7 +168,7 @@ export function GustGridProjectCard(){
       date="June 2025"
       languages={[
         "https://img.shields.io/badge/c++-00599C?logo=cplusplus&style=for-the-badge&logoColor=white",
-        "https://img.shields.io/badge/opengl-5586A4?logo=opengl&style=for-the-badge&logoColor=white",
+        "https://img.shields.io/badge/opengl-5586A4?logo=opengl&style=for-the-badge&logoColor=white&logoSize=auto",
         "https://img.shields.io/badge/cuda-76B900?logo=nvidia&style=for-the-badge&logoColor=white"
       ]}
       githubLink="https://github.com/josephHelfenbein/gustgrid"
@@ -197,7 +185,7 @@ export function GustGridVulkanProjectCard(){
       date="June 2025 - August 2025"
       languages={[
         "https://img.shields.io/badge/c++-00599C?logo=cplusplus&style=for-the-badge&logoColor=white",
-        "https://img.shields.io/badge/vulkan-A41E22?logo=vulkan&style=for-the-badge&logoColor=white",
+        "https://img.shields.io/badge/vulkan-A41E22?logo=vulkan&style=for-the-badge&logoColor=white&logoSize=auto",
       ]}
       githubLink="https://github.com/josephHelfenbein/gustgrid-vulkan"
       description="A real-time visualization tool of PC airflow and thermal dynamics re-engineered with C++ and Vulkan. This Vulkan port replaces the original OpenGL renderer and translates all CUDA kernels into Vulkan compute shaders, running cross-platform on macOS (via MoltenVK), Linux, and Windows across NVIDIA, AMD, Intel, and Apple Silicon GPUs."
@@ -212,8 +200,6 @@ export function GameRecommendCard(){
       projectName="GameRecommend AI"
       languages={[
         "https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white",
-        "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
-        "https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white",
         "https://img.shields.io/badge/openai%20api-black?logo=openai&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/igdb%20api-9147FF?logo=igdb&style=for-the-badge&logoColor=white"
       ]}
@@ -223,7 +209,6 @@ export function GameRecommendCard(){
         devpost: "https://devpost.com/software/gamerecommend-ai/"
       }}
       githubLink="https://github.com/josephHelfenbein/gamerecommend"
-      liveLink="https://gamerecommend.vercel.app/"
       description="Utilizes AI to find similar games to any game you like. All you need to do is enter in a game you like, press the button, and the AI will return 5 games it thinks you will like, along with reasons why."
     />
   );
@@ -235,11 +220,8 @@ export function ZenAgentCard(){
       projectName="Zen Agent"
       languages={[
         "https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white",
-        "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
-        "https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white",
         "https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langgraph&logoColor=white",
         "https://img.shields.io/badge/webrtc-333333?logo=webrtc&style=for-the-badge&logoColor=white",
-        "https://img.shields.io/badge/opencv-5C3EE8?logo=opencv&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/mediapipe-0097A7?logo=mediapipe&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/sklearn-F7931E?logo=scikit-learn&style=for-the-badge&logoColor=white"
       ]}
@@ -260,10 +242,8 @@ export function MendPathProjectCard(){
       projectName="MendPath"
       languages={[
         "https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white",
-        "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
         "https://img.shields.io/badge/React%20Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
         "https://img.shields.io/badge/expo-000000?style=for-the-badge&logo=expo&logoColor=white",
-        "https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white",
         "https://img.shields.io/badge/Flask-4590A1?logo=flask&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/Cerebras%20AI-000000.svg?logo=data:image/svg%2bxml;base64,PHN2ZyBoZWlnaHQ9IjgwIiB3aWR0aD0iODAiIHZpZXdCb3g9IjAgMCA0OTUuMjUgNDk1LjI1IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0YxNUEyOSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2Utd2lkdGg9IjMyLjQ1MyIgZD0ibTI0Ny42MyA0NzkuMDNjLTEyNy44IDAtMjMxLjQtMTAzLjYtMjMxLjQtMjMxLjQgMC0xMjcuOCAxMDMuNi0yMzEuNCAyMzEuNC0yMzEuNG0tMTE5LjIxIDM3NC40MWMtNzguODUzLTY2LjE2LTg5LjEzMy0xODMuNzEtMjIuOTczLTI2Mi41NiA2Ni4xNi03OC44NTMgMTgzLjcxLTg5LjEzMyAyNjIuNTYtMjIuOTczbS0xODcgMjY3LjU5Yy02OS4wMjctMzYuNDQtOTUuNDUzLTEyMS45NS01OS4wMTMtMTkwLjk3IDM2LjQ0LTY5LjA0IDEyMS45My05NS40NTMgMTkwLjk3LTU5LjAxM20tNjUuMzMzIDIyMS4yM2MtNTMuMTg3IDAtOTYuMzA3LTQzLjEyLTk2LjMwNy05Ni4zMDdzNDMuMTItOTYuMzA3IDk2LjMwNy05Ni4zMDciIC8+Cjwvc3ZnPg==&style=for-the-badge",
         "https://img.shields.io/badge/Hume%20AI-000000.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTIwMCAxMjAwIiBmaWxsPSJub25lIiB3aWR0aD0iODAiIGhlaWdodD0iODAiPgogICAgPHBhdGggZD0iTTI0Mi45NDMgNjA0Ljc0NkMyMDEuMDc3IDYxNC4zNTkgMTc1LjAyNCA2NTMuOTUgMTg1LjIwNiA2OTYuMzg3QzE5NC44MiA3MzguODIxIDIzNS41NDggNzYzLjczOCAyNzYuODQ2IDc1NC4xMjJDMzE4LjcxMiA3NDQuNTEgMzQ0LjE5NiA3MDQuOTE4IDMzNC41ODIgNjYyLjQ4NEMzMjQuOTY5IDYxOS45OTMgMjg0LjI0MSA1OTUuMTM0IDI0Mi45NDMgNjA0Ljc0NloiIGZpbGw9IiNGRkI1RDYiLz4KICAgIDxwYXRoIGQ9Ik0yNzkuMDkzIDQ0NC41OTlDMzEyLjQ4NCA0NzEuMjIgMzU5LjQxMyA0NjYuNjcgMzg2LjYwMyA0MzIuNzFDNDEzLjczNiAzOTguNzUgNDA3LjUzNiAzNTEuODIyIDM3NC43MTUgMzI1LjJDMzQxLjg5MyAyOTguNTc5IDI5NC4zMzggMzAzLjEyOSAyNjcuMjA1IDMzNy4wODlDMjQwLjA3MSAzNzEuMDQ4IDI0Ni4yNzIgNDE3Ljk3NyAyNzkuMDkzIDQ0NC41OTlaIiBmaWxsPSIjRDJBN0U5Ii8+CiAgICA8cGF0aCBkPSJNNDgxLjY4NiA4NDYuOTEyQzQ0Mi42NjQgODI4LjI1NSAzOTcuOTUzIDg0NC4wNjkgMzc5LjI5NiA4ODIuNThDMzYwLjYzOCA5MjEuMDMyIDM3NS44ODMgOTY1Ljc0NCA0MTQuOTYyIDk4NC45NjlDNDUzLjk4NCAxMDAzLjYzIDQ5OC42OTQgOTg3LjgxNSA1MTcuMzUyIDk0OS4zMDRDNTM1LjQ0MSA5MTAuMjgxIDUyMC43NjUgODY1LjU3MiA0ODEuNjg2IDg0Ni45MTJaIiBmaWxsPSIjRkZEQ0RDIi8+CiAgICA8cGF0aCBkPSJNNzE3LjA0NSA4NDYuODc5QzY3OC4wMjQgODY1LjUzNSA2NjIuNzIgOTEwLjgxNSA2ODEuMzggOTQ5LjI2OEM3MDAuMDM3IDk4Ny43MjMgNzQ0LjE3OCAxMDA0LjE2IDc4My43NjkgOTg0LjkzNUM4MjIuNzkzIDk2Ni4yNzkgODM4LjA5NCA5MjAuOTk5IDgxOS40MzcgODgyLjU0NkM4MDAuNzc3IDg0NC4wOTEgNzU2LjEyNiA4MjcuNjUxIDcxNy4wNDUgODQ2Ljg3OVoiIGZpbGw9IiNGRkQxQTQiLz4KICAgIDxwYXRoIGQ9Ik05NTUuODY2IDYwNC43NDNDOTE0IDU5NS4xMzEgODczLjg0MSA2MjAuMDQ3IDg2NC4yMjggNjYyLjQ4MUM4NTQuNjEzIDcwNC45MTUgODgwLjA5NyA3NDUuMDc0IDkyMS45NjMgNzU0LjExOUM5NjMuODI5IDc2My43MzQgMTAwMy45OSA3MzguODE4IDEwMTMuNiA2OTYuMzg0QzEwMjMuMjIgNjUzLjk1IDk5Ny43MzIgNjE0LjM1OSA5NTUuODY2IDYwNC43NDNaIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfMjQzXzIpIi8+CiAgICA8cGF0aCBkPSJNOTMwLjM4OSA0NDQuNjY3Qzk2My43ODIgNDE4LjA0NSA5NjkuNDEyIDM3MS4xMTYgOTQyLjI3OSAzMzcuMTU2QzkxNS4xNDYgMzAzLjE5NyA4NjguMTU5IDI5OC43MDMgODM0Ljc3IDMyNS4yNjhDODAxLjM3NyAzNTEuODkgNzk1Ljc0NiAzOTguODE4IDgyMi44NzkgNDMyLjc3OEM4NTAuMDcgNDY2LjczNyA4OTYuOTk5IDQ3MS4yMzEgOTMwLjM4OSA0NDQuNjY3WiIgZmlsbD0iI0EwQjBGNiIvPgogICAgPHBhdGggZD0iTTU5OS4zODQgMTc3QzU1NS4yMzkgMTc3IDUyMi40MTggMjEwLjk1OSA1MjIuNDE4IDI1My45NjNDNTIyLjQxOCAyOTYuOTY3IDU1NS4yMzkgMzMwLjkyNyA1OTkuMzg0IDMzMC45MjdDNjQyLjk1MyAzMzAuOTI3IDY3Ni4zNDYgMjk2Ljk2NyA2NzYuMzQ2IDI1My45NjNDNjc2LjI4OCAyMTAuOTAyIDY0Mi45NTMgMTc3IDU5OS4zODQgMTc3WiIgZmlsbD0iI0JCQUJFRCIvPgogICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzI0M18yIiB4MT0iOTE3LjAyIiB5MT0iNzUzLjE1MiIgeDI9Ijk1OS40OTgiIHkyPSI2MTAuMTM1IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMC4yNjU2IiBzdG9wLWNvbG9yPSIjRkZCN0IyIi8+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMC41NzgxIiBzdG9wLWNvbG9yPSIjQUI5RUZDIi8+CiAgICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDwvZGVmcz4KPC9zdmc+Cg==&style=for-the-badge",
@@ -275,7 +255,6 @@ export function MendPathProjectCard(){
         dorahacks: "https://dorahacks.io/buidl/16982"
       }}
       githubLink="https://github.com/MendPath/MendPath"
-      liveLink="https://www.mendpath.us"
       description="MendPath combines therapy, technology, and social connection in a way that fosters empathy, accountability, and mental health progress for users, filling a crucial gap in both personal well-being and community support."
     />
   );
@@ -287,8 +266,6 @@ export function CerebrixProjectCard() {
       imageSrc="./cerebrix.svg"
       languages={[
         "https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white",
-        "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
-        "https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white",
         "https://img.shields.io/badge/cloudflare%20workers-F38020?style=for-the-badge&logo=cloudflare%20workers&logoColor=white",
         "https://img.shields.io/badge/Hume%20AI-000000.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTIwMCAxMjAwIiBmaWxsPSJub25lIiB3aWR0aD0iODAiIGhlaWdodD0iODAiPgogICAgPHBhdGggZD0iTTI0Mi45NDMgNjA0Ljc0NkMyMDEuMDc3IDYxNC4zNTkgMTc1LjAyNCA2NTMuOTUgMTg1LjIwNiA2OTYuMzg3QzE5NC44MiA3MzguODIxIDIzNS41NDggNzYzLjczOCAyNzYuODQ2IDc1NC4xMjJDMzE4LjcxMiA3NDQuNTEgMzQ0LjE5NiA3MDQuOTE4IDMzNC41ODIgNjYyLjQ4NEMzMjQuOTY5IDYxOS45OTMgMjg0LjI0MSA1OTUuMTM0IDI0Mi45NDMgNjA0Ljc0NloiIGZpbGw9IiNGRkI1RDYiLz4KICAgIDxwYXRoIGQ9Ik0yNzkuMDkzIDQ0NC41OTlDMzEyLjQ4NCA0NzEuMjIgMzU5LjQxMyA0NjYuNjcgMzg2LjYwMyA0MzIuNzFDNDEzLjczNiAzOTguNzUgNDA3LjUzNiAzNTEuODIyIDM3NC43MTUgMzI1LjJDMzQxLjg5MyAyOTguNTc5IDI5NC4zMzggMzAzLjEyOSAyNjcuMjA1IDMzNy4wODlDMjQwLjA3MSAzNzEuMDQ4IDI0Ni4yNzIgNDE3Ljk3NyAyNzkuMDkzIDQ0NC41OTlaIiBmaWxsPSIjRDJBN0U5Ii8+CiAgICA8cGF0aCBkPSJNNDgxLjY4NiA4NDYuOTEyQzQ0Mi42NjQgODI4LjI1NSAzOTcuOTUzIDg0NC4wNjkgMzc5LjI5NiA4ODIuNThDMzYwLjYzOCA5MjEuMDMyIDM3NS44ODMgOTY1Ljc0NCA0MTQuOTYyIDk4NC45NjlDNDUzLjk4NCAxMDAzLjYzIDQ5OC42OTQgOTg3LjgxNSA1MTcuMzUyIDk0OS4zMDRDNTM1LjQ0MSA5MTAuMjgxIDUyMC43NjUgODY1LjU3MiA0ODEuNjg2IDg0Ni45MTJaIiBmaWxsPSIjRkZEQ0RDIi8+CiAgICA8cGF0aCBkPSJNNzE3LjA0NSA4NDYuODc5QzY3OC4wMjQgODY1LjUzNSA2NjIuNzIgOTEwLjgxNSA2ODEuMzggOTQ5LjI2OEM3MDAuMDM3IDk4Ny43MjMgNzQ0LjE3OCAxMDA0LjE2IDc4My43NjkgOTg0LjkzNUM4MjIuNzkzIDk2Ni4yNzkgODM4LjA5NCA5MjAuOTk5IDgxOS40MzcgODgyLjU0NkM4MDAuNzc3IDg0NC4wOTEgNzU2LjEyNiA4MjcuNjUxIDcxNy4wNDUgODQ2Ljg3OVoiIGZpbGw9IiNGRkQxQTQiLz4KICAgIDxwYXRoIGQ9Ik05NTUuODY2IDYwNC43NDNDOTE0IDU5NS4xMzEgODczLjg0MSA2MjAuMDQ3IDg2NC4yMjggNjYyLjQ4MUM4NTQuNjEzIDcwNC45MTUgODgwLjA5NyA3NDUuMDc0IDkyMS45NjMgNzU0LjExOUM5NjMuODI5IDc2My43MzQgMTAwMy45OSA3MzguODE4IDEwMTMuNiA2OTYuMzg0QzEwMjMuMjIgNjUzLjk1IDk5Ny43MzIgNjE0LjM1OSA5NTUuODY2IDYwNC43NDNaIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfMjQzXzIpIi8+CiAgICA8cGF0aCBkPSJNOTMwLjM4OSA0NDQuNjY3Qzk2My43ODIgNDE4LjA0NSA5NjkuNDEyIDM3MS4xMTYgOTQyLjI3OSAzMzcuMTU2QzkxNS4xNDYgMzAzLjE5NyA4NjguMTU5IDI5OC43MDMgODM0Ljc3IDMyNS4yNjhDODAxLjM3NyAzNTEuODkgNzk1Ljc0NiAzOTguODE4IDgyMi44NzkgNDMyLjc3OEM4NTAuMDcgNDY2LjczNyA4OTYuOTk5IDQ3MS4yMzEgOTMwLjM4OSA0NDQuNjY3WiIgZmlsbD0iI0EwQjBGNiIvPgogICAgPHBhdGggZD0iTTU5OS4zODQgMTc3QzU1NS4yMzkgMTc3IDUyMi40MTggMjEwLjk1OSA1MjIuNDE4IDI1My45NjNDNTIyLjQxOCAyOTYuOTY3IDU1NS4yMzkgMzMwLjkyNyA1OTkuMzg0IDMzMC45MjdDNjQyLjk1MyAzMzAuOTI3IDY3Ni4zNDYgMjk2Ljk2NyA2NzYuMzQ2IDI1My45NjNDNjc2LjI4OCAyMTAuOTAyIDY0Mi45NTMgMTc3IDU5OS4zODQgMTc3WiIgZmlsbD0iI0JCQUJFRCIvPgogICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzI0M18yIiB4MT0iOTE3LjAyIiB5MT0iNzUzLjE1MiIgeDI9Ijk1OS40OTgiIHkyPSI2MTAuMTM1IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMC4yNjU2IiBzdG9wLWNvbG9yPSIjRkZCN0IyIi8+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMC41NzgxIiBzdG9wLWNvbG9yPSIjQUI5RUZDIi8+CiAgICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDwvZGVmcz4KPC9zdmc+Cg==&style=for-the-badge",
         "https://img.shields.io/badge/supabase-3FCF8E?logo=supabase&style=for-the-badge&logoColor=white",
@@ -300,7 +277,6 @@ export function CerebrixProjectCard() {
         devpost: "Honorable Mention for the Neurotech Track"
       }}
       githubLink="https://github.com/josephHelfenbein/cerebrix"
-      liveLink="https://hackru-2024-rouge.vercel.app/dashboard"
       description="Cerebrix is an adaptive app for dementia and Alzheimer's care, offering engaging minigames to boost memory and cognition. It features a voice AI companion for social support, while caretakers can manage accounts and track cognitive progress."
     />
   )
@@ -312,8 +288,6 @@ export function PatSafeProjectCard(){
       imageSrc="./HoyaHax2025-icon.svg"
       languages={[
         "https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white",
-        "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
-        "https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white",
         "https://img.shields.io/badge/clerk-6C47FF?logo=clerk&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/mongodb-47A248?logo=mongodb&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/huggingface-FFD21E?logo=huggingface&style=for-the-badge&logoColor=white",
@@ -326,7 +300,6 @@ export function PatSafeProjectCard(){
         devpost: "https://devpost.com/software/patsafe"
       }}
       githubLink="https://github.com/josephHelfenbein/patsafe"
-      liveLink="https://www.patsafe.co"
       description="PatSafe is a platform that connects discharged patients with doctors for better post-care monitoring. It enables real-time recovery tracking, symptom reporting, and medication adherence updates via a seamless doctor dashboard and an AI-powered chatbot for patient support."
     />
   );
@@ -346,10 +319,7 @@ export function PairGridProjectCard(){
       <div>
       <div className="flex flex-wrap items-start justify-start gap-1 pt-2 pb-3">
           <img className="h-5" src="https://img.shields.io/badge/Nuxt.js-00DC82?style=for-the-badge&logo=nuxt&logoColor=white" />
-          <img className="h-5" src="https://img.shields.io/badge/Vue.js-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white" />
           <img className="h-5" src="https://img.shields.io/badge/go-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
-          <img className="h-5" src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-          <img className="h-5" src="https://img.shields.io/badge/shadcn%E2%80%93vue-000000?style=for-the-badge&logo=shadcn/ui&logoColor=4FC08D" />
           <img className="h-5" src="https://img.shields.io/badge/clerk-6C47FF?logo=clerk&style=for-the-badge&logoColor=white" />
           <img className="h-5" src="https://img.shields.io/badge/hasura-1EB4D4?logo=hasura&style=for-the-badge&logoColor=white" />
           <img className="h-5" src="https://img.shields.io/badge/graphql-E10098?style=for-the-badge&logo=graphql&logoColor=white" />
@@ -399,10 +369,7 @@ export function RecapGridProjectCard(){
       <div>
       <div className="flex flex-wrap items-start justify-start gap-1 pt-2 pb-3">
           <img className="h-5" src="https://img.shields.io/badge/Nuxt.js-00DC82?style=for-the-badge&logo=nuxt&logoColor=white" />
-          <img className="h-5" src="https://img.shields.io/badge/Vue.js-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white" />
-          <img className="h-5" src="https://img.shields.io/badge/java-5382A1.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB3aWR0aD0iMzUwcHgiIGhlaWdodD0iMzUwcHgiIHZpZXdCb3g9IjAgMCAyNTYgMzQ2IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik04Mi41NTM5NDkxLDI2Ny40NzI1MjQgQzgyLjU1Mzk0OTEsMjY3LjQ3MjUyNCA2OS4zNTU1MiwyNzUuMTQ3ODY5IDkxLjk0NjgyMTgsMjc3Ljc0NTEwNSBDMTE5LjMxNTU0OSwyODAuODY3Mzc1IDEzMy4zMDMzODksMjgwLjQxOTYwNyAxNjMuNDYzOTEzLDI3NC43MTEyNzMgQzE2My40NjM5MTMsMjc0LjcxMTI3MyAxNzEuMzkzMzk2LDI3OS42ODMyNTggMTgyLjQ2NzQ5MSwyODMuOTg5NjQ0IEMxMTQuODU1NTY0LDMxMi45NjY5ODIgMjkuNDQ4Mzc4MiwyODIuMzExMjE1IDgyLjU1Mzk0OTEsMjY3LjQ3MjUyNCIvPjxwYXRoIGQ9Ik03NC4yOTIxMzA5LDIyOS42NTg5OTYgQzc0LjI5MjEzMDksMjI5LjY1ODk5NiA1OS40ODg4MTQ1LDI0MC42MTY3MjcgODIuMDk2ODcyNywyNDIuOTU1MTcxIEMxMTEuMzMzMDA0LDI0NS45NzEzMTYgMTM0LjQyMTQxMSwyNDYuMjE4MDA3IDE3NC4zNzMyMzYsMjM4LjUyNDk3NSBDMTc0LjM3MzIzNiwyMzguNTI0OTc1IDE3OS44OTkxMTMsMjQ0LjEyNzE4NSAxODguNTg4MjE4LDI0Ny4xOTA4MDcgQzEwNi44NDEzNjcsMjcxLjA5NDY5MSAxNS43OTAwOCwyNDkuMDc1ODk4IDc0LjI5MjEzMDksMjI5LjY1ODk5NiIvPjxwYXRoIGQ9Ik0xNDMuOTQxODE4LDE2NS41MTQ3MDUgQzE2MC42MDEzNjcsMTg0LjY5NTE1NiAxMzkuNTY0Njg0LDIwMS45NTUxNDIgMTM5LjU2NDY4NCwyMDEuOTU1MTQyIEMxMzkuNTY0Njg0LDIwMS45NTUxNDIgMTgxLjg2NjEyNCwxODAuMTE3ODc2IDE2Mi40Mzg5ODIsMTUyLjc3MjQyMiBDMTQ0LjI5NDYzMywxMjcuMjcxMDk4IDEzMC4zODAzMzUsMTE0LjYwMDQ5NSAyMDUuNzA2NzA1LDcwLjkxMzg2MTggQzIwNS43MDY3MDUsNzAuOTEzODYxOCA4Ny40NjkxNDkxLDEwMC40NDQxNiAxNDMuOTQxODE4LDE2NS41MTQ3MDUiLz48cGF0aCBkPSJNMjMzLjM2NDAxNSwyOTUuNDQxNjg3IEMyMzMuMzY0MDE1LDI5NS40NDE2ODcgMjQzLjEzMTExMywzMDMuNDg5Mzk2IDIyMi42MDczNiwzMDkuNzE1MzE2IEMxODMuNTgwODU4LDMyMS41Mzc4NjIgNjAuMTc0ODk0NSwzMjUuMTA3ODk4IDI1Ljg5MzIzNjQsMzEwLjE4NjM1NiBDMTMuNTY5ODYxOCwzMDQuODI1MjUxIDM2LjY3OTY4LDI5Ny4zODU0MjUgNDMuOTQ5MTQ5MSwyOTUuODI0MjkxIEM1MS41MzA0NzI3LDI5NC4xODAzMDUgNTUuODYyOTIzNiwyOTQuNDg2NTc1IDU1Ljg2MjkyMzYsMjk0LjQ4NjU3NSBDNDIuMTU4MDgsMjg0LjgzMjExNiAtMzIuNzE5NTkyNywzMTMuNDQzNjA3IDE3LjgyODc3MDksMzIxLjYzNzQ2OSBDMTU1LjY4MTUxMywzNDMuOTkzMjUxIDI2OS4xMjExNjQsMzExLjU3MDYxOCAyMzMuMzY0MDE1LDI5NS40NDE2ODciLz48cGF0aCBkPSJNODguOTAwODg3MywxOTAuNDc5ODI1IEM4OC45MDA4ODczLDE5MC40Nzk4MjUgMjYuMTI4NzU2NCwyMDUuMzg5MjY1IDY2LjY3MTcwOTEsMjEwLjgwMzQzMyBDODMuNzkwMTk2NCwyMTMuMDk1MzMxIDExNy45MTU0NjIsMjEyLjU3NjgxNSAxNDkuNzAyMjg0LDIwOS45MTM0ODQgQzE3NS42ODAyMzMsMjA3LjcyMjEyNCAyMDEuNzY1MjM2LDIwMy4wNjI5MjQgMjAxLjc2NTIzNiwyMDMuMDYyOTI0IEMyMDEuNzY1MjM2LDIwMy4wNjI5MjQgMTkyLjYwNTA5MSwyMDYuOTg1Nzc1IDE4NS45Nzc5NDksMjExLjUxMDkyNCBDMTIyLjIzMzk0OSwyMjguMjc1NjY1IC0wLjkwNzYzNjM2NCwyMjAuNDc2NTA5IDM0LjU0MzI0MzYsMjAzLjMyODIzMyBDNjQuNTI0MTAxOCwxODguODM1ODQgODguOTAwODg3MywxOTAuNDc5ODI1IDg4LjkwMDg4NzMsMTkwLjQ3OTgyNSIvPjxwYXRoIGQ9Ik0yMDEuNTA2NDQ0LDI1My40MjIzMTMgQzI2Ni4zMDUxNjQsMjE5Ljc1MDQgMjM2LjM0NDc4NSwxODcuMzkyIDIxNS40MzI4NDQsMTkxLjc1MTQ0NyBDMjEwLjMwNzI1OCwxOTIuODE4MjY5IDIwOC4wMjE4NzYsMTkzLjc0MjY2MiAyMDguMDIxODc2LDE5My43NDI2NjIgQzIwOC4wMjE4NzYsMTkzLjc0MjY2MiAyMDkuOTI0NjU1LDE5MC43NjE4OTEgMjEzLjU1ODkyNCwxODkuNDcxNjUxIEMyNTQuOTI5NDU1LDE3NC45MjcxMjcgMjg2Ljc0NjA2NSwyMzIuMzY4ODczIDIwMC4yMDQxMDIsMjU1LjExOTM2IEMyMDAuMjA0MTAyLDI1NS4xMjAyOTEgMjAxLjIwNjY5MSwyNTQuMjIzODI1IDIwMS41MDY0NDQsMjUzLjQyMjMxMyIvPjxwYXRoIGQ9Ik0xNjIuNDM4OTgyLDAuMzcxNDMyNzI3IEMxNjIuNDM4OTgyLDAuMzcxNDMyNzI3IDE5OC4zMjU1MjcsMzYuMjcwMDggMTI4LjQwMjE1Myw5MS40NzIwNTgyIEM3Mi4zMzA3MDU1LDEzNS43NTM1NDIgMTE1LjYxNjExNiwxNjEuMDAxNjU4IDEyOC4zNzg4OCwxODkuODQ4NjY5IEM5NS42NDkwNDczLDE2MC4zMTgzNzEgNzEuNjI5NzMwOSwxMzQuMzIyNzM1IDg3Ljc0Mzc2NzMsMTEwLjEyODQwNyBDMTExLjM5NTM3NSw3NC42MTMyOTQ1IDE3Ni45MTgzNDIsNTcuMzk0MjY5MSAxNjIuNDM4OTgyLDAuMzcxNDMyNzI3Ii8+PHBhdGggZD0iTTk1LjI2ODMwNTUsMzQ0LjY2NTM2NyBDMTU3LjQ2Njk5NiwzNDguNjQ2ODY1IDI1Mi45ODAxMzEsMzQyLjQ1NjMyIDI1NS4yNDIyNCwzMTMuMDI1NjI5IEMyNTUuMjQyMjQsMzEzLjAyNTYyOSAyNTAuODkzOTY0LDMyNC4xODI1NzUgMjAzLjgzODM3MSwzMzMuMDQyOTY3IEMxNTAuNzUwNDg3LDM0My4wMzM0ODQgODUuMjc0MDY1NSwzNDEuODY3MDU1IDQ2LjQzOTMzMDksMzM1LjQ2NDI2MiBDNDYuNDQwMjYxOCwzMzUuNDYzMzMxIDU0LjM4OTI5NDUsMzQyLjA0MzkyNyA5NS4yNjgzMDU1LDM0NC42NjUzNjciLz48L3N2Zz4=&style=for-the-badge&logoColor=white" />
-          <img className="h-5" src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-          <img className="h-5" src="https://img.shields.io/badge/shadcn%E2%80%93vue-000000?style=for-the-badge&logo=shadcn/ui&logoColor=4FC08D" />
+          <img className="h-5" src="https://img.shields.io/badge/java-5382A1.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB3aWR0aD0iMzUwcHgiIGhlaWdodD0iMzUwcHgiIHZpZXdCb3g9IjAgMCAyNTYgMzQ2IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik04Mi41NTM5NDkxLDI2Ny40NzI1MjQgQzgyLjU1Mzk0OTEsMjY3LjQ3MjUyNCA2OS4zNTU1MiwyNzUuMTQ3ODY5IDkxLjk0NjgyMTgsMjc3Ljc0NTEwNSBDMTE5LjMxNTU0OSwyODAuODY3Mzc1IDEzMy4zMDMzODksMjgwLjQxOTYwNyAxNjMuNDYzOTEzLDI3NC43MTEyNzMgQzE2My40NjM5MTMsMjc0LjcxMTI3MyAxNzEuMzkzMzk2LDI3OS42ODMyNTggMTgyLjQ2NzQ5MSwyODMuOTg5NjQ0IEMxMTQuODU1NTY0LDMxMi45NjY5ODIgMjkuNDQ4Mzc4MiwyODIuMzExMjE1IDgyLjU1Mzk0OTEsMjY3LjQ3MjUyNCIvPjxwYXRoIGQ9Ik03NC4yOTIxMzA5LDIyOS42NTg5OTYgQzc0LjI5MjEzMDksMjI5LjY1ODk5NiA1OS40ODg4MTQ1LDI0MC42MTY3MjcgODIuMDk2ODcyNywyNDIuOTU1MTcxIEMxMTEuMzMzMDA0LDI0NS45NzEzMTYgMTM0LjQyMTQxMSwyNDYuMjE4MDA3IDE3NC4zNzMyMzYsMjM4LjUyNDk3NSBDMTc0LjM3MzIzNiwyMzguNTI0OTc1IDE3OS44OTkxMTMsMjQ0LjEyNzE4NSAxODguNTg4MjE4LDI0Ny4xOTA4MDcgQzEwNi44NDEzNjcsMjcxLjA5NDY5MSAxNS43OTAwOCwyNDkuMDc1ODk4IDc0LjI5MjEzMDksMjI5LjY1ODk5NiIvPjxwYXRoIGQ9Ik0xNDMuOTQxODE4LDE2NS41MTQ3MDUgQzE2MC42MDEzNjcsMTg0LjY5NTE1NiAxMzkuNTY0Njg0LDIwMS45NTUxNDIgMTM5LjU2NDY4NCwyMDEuOTU1MTQyIEMxMzkuNTY0Njg0LDIwMS45NTUxNDIgMTgxLjg2NjEyNCwxODAuMTE3ODc2IDE2Mi40Mzg5ODIsMTUyLjc3MjQyMiBDMTQ0LjI5NDYzMywxMjcuMjcxMDk4IDEzMC4zODAzMzUsMTE0LjYwMDQ5NSAyMDUuNzA2NzA1LDcwLjkxMzg2MTggQzIwNS43MDY3MDUsNzAuOTEzODYxOCA4Ny40NjkxNDkxLDEwMC40NDQxNiAxNDMuOTQxODE4LDE2NS41MTQ3MDUiLz48cGF0aCBkPSJNMjMzLjM2NDAxNSwyOTUuNDQxNjg3IEMyMzMuMzY0MDE1LDI5NS40NDE2ODcgMjQzLjEzMTExMywzMDMuNDg5Mzk2IDIyMi42MDczNiwzMDkuNzE1MzE2IEMxODMuNTgwODU4LDMyMS41Mzc4NjIgNjAuMTc0ODk0NSwzMjUuMTA3ODk4IDI1Ljg5MzIzNjQsMzEwLjE4NjM1NiBDMTMuNTY5ODYxOCwzMDQuODI1MjUxIDM2LjY3OTY4LDI5Ny4zODU0MjUgNDMuOTQ5MTQ5MSwyOTUuODI0MjkxIEM1MS41MzA0NzI3LDI5NC4xODAzMDUgNTUuODYyOTIzNiwyOTQuNDg2NTc1IDU1Ljg2MjkyMzYsMjk0LjQ4NjU3NSBDNDIuMTU4MDgsMjg0LjgzMjExNiAtMzIuNzE5NTkyNywzMTMuNDQzNjA3IDE3LjgyODc3MDksMzIxLjYzNzQ2OSBDMTU1LjY4MTUxMywzNDMuOTkzMjUxIDI2OS4xMjExNjQsMzExLjU3MDYxOCAyMzMuMzY0MDE1LDI5NS40NDE2ODciLz48cGF0aCBkPSJNODguOTAwODg3MywxOTAuNDc5ODI1IEM4OC45MDA4ODczLDE5MC40Nzk4MjUgMjYuMTI4NzU2NCwyMDUuMzg5MjY1IDY2LjY3MTcwOTEsMjEwLjgwMzQzMyBDODMuNzkwMTk2NCwyMTMuMDk1MzMxIDExNy45MTU0NjIsMjEyLjU3NjgxNSAxNDkuNzAyMjg0LDIwOS45MTM0ODQgQzE3NS42ODAyMzMsMjA3LjcyMjEyNCAyMDEuNzY1MjM2LDIwMy4wNjI5MjQgMjAxLjc2NTIzNiwyMDMuMDYyOTI0IEMyMDEuNzY1MjM2LDIwMy4wNjI5MjQgMTkyLjYwNTA5MSwyMDYuOTg1Nzc1IDE4NS45Nzc5NDksMjExLjUxMDkyNCBDMTIyLjIzMzk0OSwyMjguMjc1NjY1IC0wLjkwNzYzNjM2NCwyMjAuNDc2NTA5IDM0LjU0MzI0MzYsMjAzLjMyODIzMyBDNjQuNTI0MTAxOCwxODguODM1ODQgODguOTAwODg3MywxOTAuNDc5ODI1IDg4LjkwMDg4NzMsMTkwLjQ3OTgyNSIvPjxwYXRoIGQ9Ik0yMDEuNTA2NDQ0LDI1My40MjIzMTMgQzI2Ni4zMDUxNjQsMjE5Ljc1MDQgMjM2LjM0NDc4NSwxODcuMzkyIDIxNS40MzI4NDQsMTkxLjc1MTQ0NyBDMjEwLjMwNzI1OCwxOTIuODE4MjY5IDIwOC4wMjE4NzYsMTkzLjc0MjY2MiAyMDguMDIxODc2LDE5My43NDI2NjIgQzIwOC4wMjE4NzYsMTkzLjc0MjY2MiAyMDkuOTI0NjU1LDE5MC43NjE4OTEgMjEzLjU1ODkyNCwxODkuNDcxNjUxIEMyNTQuOTI5NDU1LDE3NC45MjcxMjcgMjg2Ljc0NjA2NSwyMzIuMzY4ODczIDIwMC4yMDQxMDIsMjU1LjExOTM2IEMyMDAuMjA0MTAyLDI1NS4xMjAyOTEgMjAxLjIwNjY5MSwyNTQuMjIzODI1IDIwMS41MDY0NDQsMjUzLjQyMjMxMyIvPjxwYXRoIGQ9Ik0xNjIuNDM4OTgyLDAuMzcxNDMyNzI3IEMxNjIuNDM4OTgyLDAuMzcxNDMyNzI3IDE5OC4zMjU1MjcsMzYuMjcwMDggMTI4LjQwMjE1Myw5MS40NzIwNTgyIEM3Mi4zMzA3MDU1LDEzNS43NTM1NDIgMTE1LjYxNjExNiwxNjEuMDAxNjU4IDEyOC4zNzg4OCwxODkuODQ4NjY5IEM5NS42NDkwNDczLDE2MC4zMTgzNzEgNzEuNjI5NzMwOSwxMzQuMzIyNzM1IDg3Ljc0Mzc2NzMsMTEwLjEyODQwNyBDMTExLjM5NTM3NSw3NC42MTMyOTQ1IDE3Ni45MTgzNDIsNTcuMzk0MjY5MSAxNjIuNDM4OTgyLDAuMzcxNDMyNzI3Ii8+PHBhdGggZD0iTTk1LjI2ODMwNTUsMzQ0LjY2NTM2NyBDMTU3LjQ2Njk5NiwzNDguNjQ2ODY1IDI1Mi45ODAxMzEsMzQyLjQ1NjMyIDI1NS4yNDIyNCwzMTMuMDI1NjI5IEMyNTUuMjQyMjQsMzEzLjAyNTYyOSAyNTAuODkzOTY0LDMyNC4xODI1NzUgMjAzLjgzODM3MSwzMzMuMDQyOTY3IEMxNTAuNzUwNDg3LDM0My4wMzM0ODQgODUuMjc0MDY1NSwzNDEuODY3MDU1IDQ2LjQzOTMzMDksMzM1LjQ2NDI2MiBDNDYuNDQwMjYxOCwzMzUuNDYzMzMxIDU0LjM4OTI5NDUsMzQyLjA0MzkyNyA5NS4yNjgzMDU1LDM0NC42NjUzNjciLz48L3N2Zz4=&style=for-the-badge&logoColor=white&logoSize=auto" />
           <img className="h-5" src="https://img.shields.io/badge/clerk-6C47FF?logo=clerk&style=for-the-badge&logoColor=white" />
           <img className="h-5" src="https://img.shields.io/badge/spring%20boot-6DB33F?logo=spring&style=for-the-badge&logoColor=white" />
           <img className="h-5" src="https://img.shields.io/badge/supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" />
@@ -467,8 +434,6 @@ export function BlazeGuardProjectCard(){
       imageSrc="./blazeguard.svg"
       languages={[
         "https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white",
-        "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
-        "https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white",
         "https://img.shields.io/badge/livekit-000000.svg?logo=data:image/svg%2bxml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTE0IDEwaC00djRoNHYtNHpNMTggNmgtNHY0LjAwMWg0di00ek0xOCAxNGgtNHY0aDR2LTR6TTIyIDJoLTR2NGg0VjJ6TTIyIDE4aC00djRoNHYtNHoiIGZpbGw9IiMxRkQ1RjkiLz48cGF0aCBkPSJNNiAxOFYySDJ2MjBoMTJ2LTRINnoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=&style=for-the-badge",
         "https://img.shields.io/badge/gemini-8E75B2?logo=google%20gemini&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/supabase-3FCF8E?logo=supabase&style=for-the-badge&logoColor=white",
@@ -498,8 +463,6 @@ export function TravelAmuletProjectCard(){
           <div>
           <div className="flex flex-wrap items-start justify-start gap-1 pt-2 pb-3">
             <img className="h-5" src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white" />
-            <img className="h-5" src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-            <img className="h-5" src="https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white" />
             <img className="h-5" src="https://img.shields.io/badge/Three.js-black?logo=three.js&style=for-the-badge&logoColor=white" />
             <img className="h-5" src="https://img.shields.io/badge/Flask-4590A1?logo=flask&style=for-the-badge&logoColor=white" />
             <img className="h-5" src="https://img.shields.io/badge/openai%20api-black?logo=openai&style=for-the-badge&logoColor=white" />
@@ -547,8 +510,6 @@ export function ChamaProjectCard(){
       imageSrc="./chama.svg"
       languages={[
         "https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white",
-        "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
-        "https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white",
         "https://img.shields.io/badge/fastapi-009688?logo=fastapi&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/openai%20api-black?logo=openai&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/Onchainkit-0052FF.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB3aWR0aD0iODAwcHgiIGhlaWdodD0iODAwcHgiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgIDxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMiIgcj0iNTEyIiBzdHlsZT0iZmlsbDojMDA1MmZmIi8+CiAgIDxwYXRoIGQ9Ik01MTYuMyAzNjEuODNjNjAuMjggMCAxMDguMSAzNy4xOCAxMjYuMjYgOTIuNDdINzY0Qzc0MiAzMzYuMDkgNjQ0LjQ3IDI1NiA1MTcuMjcgMjU2IDM3Mi44MiAyNTYgMjYwIDM2NS42NSAyNjAgNTEyLjQ5UzM3MCA3NjggNTE3LjI3IDc2OGMxMjQuMzUgMCAyMjMuODItODAuMDkgMjQ1Ljg0LTE5OS4yOEg2NDIuNTVjLTE3LjIyIDU1LjMtNjUgOTMuNDUtMTI1LjMyIDkzLjQ1LTgzLjIzIDAtMTQxLjU2LTYzLjg5LTE0MS41Ni0xNDkuNjguMDQtODYuNzcgNTcuNDMtMTUwLjY2IDE0MC42My0xNTAuNjZ6IiBzdHlsZT0iZmlsbDojZmZmIi8+Cjwvc3ZnPg==&style=for-the-badge",
@@ -562,7 +523,6 @@ export function ChamaProjectCard(){
         dorahacks: "https://dorahacks.io/buidl/19463/"
       }}
       githubLink="https://github.com/josephHelfenbein/chama"
-      liveLink="https://www.chama.study/"
       description="Chama empowers everyone to understand crypto by providing real-time insights, sentiment analysis, and personalized explanations. We make complex trends accessible, enabling informed decisions and bridging the crypto literacy gap for all."
     />
   )
@@ -574,8 +534,6 @@ export function COFAProjectCard(){
       imageSrc="./cofa.svg"
       languages={[
         "https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white",
-        "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
-        "https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white",
         "https://img.shields.io/badge/fastapi-009688?logo=fastapi&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/supabase-3FCF8E?logo=supabase&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/retell-000000.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB3aWR0aD0iNzY4IiBoZWlnaHQ9Ijc2OCIgdmlld0JveD0iOTAgOTAgNjE4IDYxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9Ijc2OCIgaGVpZ2h0PSI3NjgiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMzE5LjEzMiAyMjEuODM4QzM0MC42MjYgMjIxLjgzOCAzNTguMDUxIDIwNC40MTMgMzU4LjA1MSAxODIuOTE5QzM1OC4wNTEgMTYxLjQyNSAzNDAuNjI2IDE0NCAzMTkuMTMyIDE0NEMyOTcuNjM3IDE0NCAyODAuMjEzIDE2MS40MjUgMjgwLjIxMyAxODIuOTE5QzI4MC4yMTMgMjA0LjQxMyAyOTcuNjM3IDIyMS44MzggMzE5LjEzMiAyMjEuODM4Wk00NzguNjMgMzg0QzUwMy4xNzQgMzcyLjcxOSA1MjAuMjE2IDM0Ny45MTcgNTIwLjIxNiAzMTkuMTM1QzUyMC4yMTYgMjc5LjcyOSA0ODguMjcxIDI0Ny43ODMgNDQ4Ljg2NSAyNDcuNzgzQzQyMC4wODUgMjQ3Ljc4MyAzOTUuMjg0IDI2NC44MjMgMzg0LjAwMiAyODkuMzY1QzM3Mi43MiAyNjQuODIzIDM0Ny45MTkgMjQ3Ljc4MyAzMTkuMTM4IDI0Ny43ODNDMjc5LjczMiAyNDcuNzgzIDI0Ny43ODcgMjc5LjcyOSAyNDcuNzg3IDMxOS4xMzVDMjQ3Ljc4NyAzNDcuOTE3IDI2NC44MyAzNzIuNzE5IDI4OS4zNzQgMzg0QzI2NC44MyAzOTUuMjgyIDI0Ny43ODcgNDIwLjA4NCAyNDcuNzg3IDQ0OC44NjZDMjQ3Ljc4NyA0ODguMjcyIDI3OS43MzIgNTIwLjIxNyAzMTkuMTM4IDUyMC4yMTdDMzQ3LjkxOSA1MjAuMjE3IDM3Mi43MiA1MDMuMTc3IDM4NC4wMDIgNDc4LjYzNkMzOTUuMjg0IDUwMy4xNzcgNDIwLjA4NSA1MjAuMjE3IDQ0OC44NjUgNTIwLjIxN0M0ODguMjcxIDUyMC4yMTcgNTIwLjIxNiA0ODguMjcyIDUyMC4yMTYgNDQ4Ljg2NkM1MjAuMjE2IDQyMC4wODQgNTAzLjE3NCAzOTUuMjgyIDQ3OC42MyAzODRaTTM4NC4wMDIgNDE5LjA5NkMzOTEuMTE5IDQwMy42MTQgNDAzLjYxNyAzOTEuMTE3IDQxOS4xIDM4NEM0MDMuNjE3IDM3Ni44ODQgMzkxLjExOSAzNjQuMzg3IDM4NC4wMDIgMzQ4LjkwNUMzNzYuODg0IDM2NC4zODcgMzY0LjM4NiAzNzYuODg0IDM0OC45MDMgMzg0QzM2NC4zODYgMzkxLjExNyAzNzYuODg0IDQwMy42MTQgMzg0LjAwMiA0MTkuMDk2Wk00NzQuODEzIDE4Mi45MTlDNDc0LjgxMyAxOTcuMjQ4IDQ2My4xOTYgMjA4Ljg2NSA0NDguODY3IDIwOC44NjVDNDM0LjUzNyAyMDguODY1IDQyMi45MjEgMTk3LjI0OCA0MjIuOTIxIDE4Mi45MTlDNDIyLjkyMSAxNjguNTg5IDQzNC41MzcgMTU2Ljk3MyA0NDguODY3IDE1Ni45NzNDNDYzLjE5NiAxNTYuOTczIDQ3NC44MTMgMTY4LjU4OSA0NzQuODEzIDE4Mi45MTlaTTE4Mi45MTYgMzQ1LjA4MUMxOTcuMjQ1IDM0NS4wODEgMjA4Ljg2MiAzMzMuNDY1IDIwOC44NjIgMzE5LjEzNUMyMDguODYyIDMwNC44MDYgMTk3LjI0NSAyOTMuMTg5IDE4Mi45MTYgMjkzLjE4OUMxNjguNTg2IDI5My4xODkgMTU2Ljk3IDMwNC44MDYgMTU2Ljk3IDMxOS4xMzVDMTU2Ljk3IDMzMy40NjUgMTY4LjU4NiAzNDUuMDgxIDE4Mi45MTYgMzQ1LjA4MVpNMzQ1LjA4NiA1ODUuMDhDMzQ1LjA4NiA1OTkuNDEgMzMzLjQ3IDYxMS4wMjYgMzE5LjE0IDYxMS4wMjZDMzA0LjgxMSA2MTEuMDI2IDI5My4xOTQgNTk5LjQxIDI5My4xOTQgNTg1LjA4QzI5My4xOTQgNTcwLjc1MSAzMDQuODExIDU1OS4xMzUgMzE5LjE0IDU1OS4xMzVDMzMzLjQ3IDU1OS4xMzUgMzQ1LjA4NiA1NzAuNzUxIDM0NS4wODYgNTg1LjA4Wk01ODUuMDggNDc0LjgxQzU5OS40MDkgNDc0LjgxIDYxMS4wMjYgNDYzLjE5MyA2MTEuMDI2IDQ0OC44NjRDNjExLjAyNiA0MzQuNTM0IDU5OS40MDkgNDIyLjkxOCA1ODUuMDggNDIyLjkxOEM1NzAuNzUgNDIyLjkxOCA1NTkuMTM0IDQzNC41MzQgNTU5LjEzNCA0NDguODY0QzU1OS4xMzQgNDYzLjE5MyA1NzAuNzUgNDc0LjgxIDU4NS4wOCA0NzQuODFaTTIwMi4zODEgMTgyLjkyQzIwMi4zODEgMTkzLjY2NyAxOTMuNjY5IDIwMi4zNzkgMTgyLjkyMSAyMDIuMzc5QzE3Mi4xNzQgMjAyLjM3OSAxNjMuNDYyIDE5My42NjcgMTYzLjQ2MiAxODIuOTJDMTYzLjQ2MiAxNzIuMTcyIDE3Mi4xNzQgMTYzLjQ2IDE4Mi45MjEgMTYzLjQ2QzE5My42NjkgMTYzLjQ2IDIwMi4zODEgMTcyLjE3MiAyMDIuMzgxIDE4Mi45MlpNMTgyLjkyMSA2MDQuNTQxQzE5My42NjkgNjA0LjU0MSAyMDIuMzgxIDU5NS44MjkgMjAyLjM4MSA1ODUuMDgxQzIwMi4zODEgNTc0LjMzNCAxOTMuNjY5IDU2NS42MjIgMTgyLjkyMSA1NjUuNjIyQzE3Mi4xNzQgNTY1LjYyMiAxNjMuNDYyIDU3NC4zMzQgMTYzLjQ2MiA1ODUuMDgxQzE2My40NjIgNTk1LjgyOSAxNzIuMTc0IDYwNC41NDEgMTgyLjkyMSA2MDQuNTQxWk02MDQuNTQyIDU4NS4wODFDNjA0LjU0MiA1OTUuODI5IDU5NS44MyA2MDQuNTQxIDU4NS4wODMgNjA0LjU0MUM1NzQuMzM1IDYwNC41NDEgNTY1LjYyMyA1OTUuODI5IDU2NS42MjMgNTg1LjA4MUM1NjUuNjIzIDU3NC4zMzQgNTc0LjMzNSA1NjUuNjIyIDU4NS4wODMgNTY1LjYyMkM1OTUuODMgNTY1LjYyMiA2MDQuNTQyIDU3NC4zMzQgNjA0LjU0MiA1ODUuMDgxWk01ODUuMDgzIDIwMi4zNzlDNTk1LjgzIDIwMi4zNzkgNjA0LjU0MiAxOTMuNjY3IDYwNC41NDIgMTgyLjkyQzYwNC41NDIgMTcyLjE3MiA1OTUuODMgMTYzLjQ2IDU4NS4wODMgMTYzLjQ2QzU3NC4zMzUgMTYzLjQ2IDU2NS42MjMgMTcyLjE3MiA1NjUuNjIzIDE4Mi45MkM1NjUuNjIzIDE5My42NjcgNTc0LjMzNSAyMDIuMzc5IDU4NS4wODMgMjAyLjM3OVpNNDg3Ljc4MyA1ODUuMDgxQzQ4Ny43ODMgNjA2LjU3NSA0NzAuMzU5IDYyNCA0NDguODY0IDYyNEM0MjcuMzcgNjI0IDQwOS45NDUgNjA2LjU3NSA0MDkuOTQ1IDU4NS4wODFDNDA5Ljk0NSA1NjMuNTg2IDQyNy4zNyA1NDYuMTYyIDQ0OC44NjQgNTQ2LjE2MkM0NzAuMzU5IDU0Ni4xNjIgNDg3Ljc4MyA1NjMuNTg2IDQ4Ny43ODMgNTg1LjA4MVpNNTg1LjA4MyAzNTguMDU0QzYwNi41NzcgMzU4LjA1NCA2MjQuMDAyIDM0MC42MyA2MjQuMDAyIDMxOS4xMzVDNjI0LjAwMiAyOTcuNjQxIDYwNi41NzcgMjgwLjIxNyA1ODUuMDgzIDI4MC4yMTdDNTYzLjU4OSAyODAuMjE3IDU0Ni4xNjQgMjk3LjY0MSA1NDYuMTY0IDMxOS4xMzVDNTQ2LjE2NCAzNDAuNjMgNTYzLjU4OSAzNTguMDU0IDU4NS4wODMgMzU4LjA1NFpNMjIxLjgzOCA0NDguODY2QzIyMS44MzggNDcwLjM2MSAyMDQuNDEzIDQ4Ny43ODUgMTgyLjkxOSA0ODcuNzg1QzE2MS40MjUgNDg3Ljc4NSAxNDQgNDcwLjM2MSAxNDQgNDQ4Ljg2NkMxNDQgNDI3LjM3MiAxNjEuNDI1IDQwOS45NDggMTgyLjkxOSA0MDkuOTQ4QzIwNC40MTMgNDA5Ljk0OCAyMjEuODM4IDQyNy4zNzIgMjIxLjgzOCA0NDguODY2WiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+&style=for-the-badge",
@@ -586,7 +544,6 @@ export function COFAProjectCard(){
         award: "First Place 🎉",
         devpost: "https://devpost.com/software/cofa"
       }}
-      liveLink="https://hackknight2025.vercel.app"
       githubLink="https://github.com/josephHelfenbein/cofa"
       description="CUNY One Fraud Agent is an AI-powered fraud detection system that monitors credit card transactions in real-time. When a suspicious transaction is detected, an AI agent calls the user. The agent can list suspicious charges and respond to user commands, allowing them to approve transactions, freeze their card, or request a live representative."
     />
@@ -620,11 +577,8 @@ export function GuardianAngelProjectCard(){
       imageSrc="./guardianangel.svg"
       languages={[
         "https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white",
-        "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
-        "https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white",
         "https://img.shields.io/badge/fastapi-009688?logo=fastapi&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/webrtc-333333?logo=webrtc&style=for-the-badge&logoColor=white",
-        "https://img.shields.io/badge/opencv-5C3EE8?logo=opencv&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/mediapipe-0097A7?logo=mediapipe&style=for-the-badge&logoColor=white"
       ]}
       hackathon={{
@@ -633,8 +587,7 @@ export function GuardianAngelProjectCard(){
         devpost: "https://devpost.com/software/guardian-angel-6rlzkt"
       }}
       githubLink="https://github.com/josephHelfenbein/guardian-angel"
-      liveLink="https://hacknyu-nine.vercel.app"
-      description="Guardian Angel continuously monitors the driver’s face using computer vision to detect signs of distraction or drowsiness. If the driver looks at their phone or closes their eyes for too long, the system sends an alert to help them refocus on the road."
+      description="Guardian Angel continuously monitors the driver's face using computer vision to detect signs of distraction or drowsiness. If the driver looks at their phone or closes their eyes for too long, the system sends an alert to help them refocus on the road."
     />
   )
 }
@@ -645,8 +598,6 @@ export function FocuraProjectCard(){
       imageSrc="./focura-icon.svg"
       languages={[
         "https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white",
-        "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
-        "https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white",
         "https://img.shields.io/badge/go-00ADD8?style=for-the-badge&logo=go&logoColor=white",
         "https://img.shields.io/badge/webrtc-333333?logo=webrtc&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/mediapipe-0097A7?logo=mediapipe&style=for-the-badge&logoColor=white",
@@ -660,7 +611,6 @@ export function FocuraProjectCard(){
         devpost: "https://devpost.com/software/focura"
       }}
       githubLink="https://github.com/josephHelfenbein/focura"
-      liveLink="https://justgo.study/"
       description="A camera-powered posture and focus assistant that calibrates your optimal sitting position, monitors for slouching or phone distractions using a LangGraph workflow, and delivers real-time nudges to keep you upright and on task."
     />
   )
@@ -672,8 +622,6 @@ export function AuraProjectCard(){
       imageSrc="./aura.svg"
       languages={[
         "https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white",
-        "https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB",
-        "https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white",
         "https://img.shields.io/badge/webrtc-333333?logo=webrtc&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/mediapipe-0097A7?logo=mediapipe&style=for-the-badge&logoColor=white",
         "https://img.shields.io/badge/gemini%20api-8E75B2?style=for-the-badge&logo=google%20gemini&logoColor=white",
@@ -871,34 +819,107 @@ export function SpiritBoxGameCard(){
     </motion.div>
   )
 }
-export function EAProjectCard( ){
+export function NVIDIAProjectCard( ){
   return (
     <div className="flex justify-left p-2">
-      <article className="max-w-5xl">
+      <article className="max-w-5xl w-full">
           <div className="space-y-2 pb-2">
-            <h3 className="text-lg md:text-xl font-semibold tracking-tighter">Software Engineer Intern</h3>
+            <div className="flex items-center justify-start gap-2">
+              <img src="./nvidia.svg" width={32} className="rounded-lg" />
+              <h3 className="text-lg md:text-xl font-semibold tracking-tighter">NVIDIA</h3>
+            </div>
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center justify-start gap-2">
-                <img src="./ea.svg" width={32} />
-                <h5 className="text-sm md:text-base tracking-tighter">Electronic Arts (EA)</h5>
-              </div>
-              <h5 className="text-xs md:text-sm tracking-tighter ">June 2025 - September 2025</h5>
+              <h3 className="text-sm md:text-base tracking-tighter">Incoming Software Engineer Intern</h3>
+              <h5 className="text-xs md:text-sm tracking-tighter ">August 2026 - November 2026</h5>
+            </div>
+          </div>
+        <div className="block h-full rounded-lg md:pl-5">
+            <div className="p-3 flex flex-col text-xs md:text-sm font-medium text-gray-900 dark:text-gray-100 gap-y-1">
+              DirectX Graphics Driver Performance
+            </div>
+        </div>
+      </article>
+    </div>
+  )
+}
+export function GoogleProjectCard( ){
+  return (
+    <div className="flex justify-left p-2">
+      <article className="max-w-5xl w-full">
+          <div className="space-y-2 pb-2">
+            <div className="flex items-center justify-start gap-2">
+              <img src="./google.png" width={32} className="rounded-lg" />
+              <h3 className="text-lg md:text-xl font-semibold tracking-tighter">Google</h3>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm md:text-base tracking-tighter">Incoming Software Engineer Intern</h3>
+              <h5 className="text-xs md:text-sm tracking-tighter">June 2026 - August 2026</h5>
+            </div>
+          </div>
+        <div className="block h-full rounded-lg md:pl-5">
+            <div className="p-3 flex flex-col text-xs md:text-sm font-medium text-gray-900 dark:text-gray-100 gap-y-1">
+              High-Performance Networking & RDMA Systems
+            </div>
+        </div>
+      </article>
+    </div>
+  )
+}
+export function HubSpotProjectCard( ){
+  return (
+    <div className="flex justify-left p-2">
+      <article className="max-w-5xl w-full">
+          <div className="space-y-2 pb-2">
+            <div className="flex items-center justify-start gap-2">
+              <img src="./hubspot.svg" width={32} className="rounded-lg" />
+              <h3 className="text-lg md:text-xl font-semibold tracking-tighter">HubSpot</h3>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm md:text-base tracking-tighter">Software Engineer Intern</h3>
+              <h5 className="text-xs md:text-sm tracking-tighter">January 2026 - April 2026</h5>
             </div>
           </div>
           <div className="flex flex-wrap items-start justify-start gap-1 pt-2 pb-3">
-          <img className="h-5" src="https://img.shields.io/badge/go-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
-          <img className="h-5" src="https://img.shields.io/badge/vue.js-4FC08D?logo=vue.js&style=for-the-badge&logoColor=white" />
+          <img className="h-5" src="https://img.shields.io/badge/java-5382A1.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB3aWR0aD0iMzUwcHgiIGhlaWdodD0iMzUwcHgiIHZpZXdCb3g9IjAgMCAyNTYgMzQ2IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik04Mi41NTM5NDkxLDI2Ny40NzI1MjQgQzgyLjU1Mzk0OTEsMjY3LjQ3MjUyNCA2OS4zNTU1MiwyNzUuMTQ3ODY5IDkxLjk0NjgyMTgsMjc3Ljc0NTEwNSBDMTE5LjMxNTU0OSwyODAuODY3Mzc1IDEzMy4zMDMzODksMjgwLjQxOTYwNyAxNjMuNDYzOTEzLDI3NC43MTEyNzMgQzE2My40NjM5MTMsMjc0LjcxMTI3MyAxNzEuMzkzMzk2LDI3OS42ODMyNTggMTgyLjQ2NzQ5MSwyODMuOTg5NjQ0IEMxMTQuODU1NTY0LDMxMi45NjY5ODIgMjkuNDQ4Mzc4MiwyODIuMzExMjE1IDgyLjU1Mzk0OTEsMjY3LjQ3MjUyNCIvPjxwYXRoIGQ9Ik03NC4yOTIxMzA5LDIyOS42NTg5OTYgQzc0LjI5MjEzMDksMjI5LjY1ODk5NiA1OS40ODg4MTQ1LDI0MC42MTY3MjcgODIuMDk2ODcyNywyNDIuOTU1MTcxIEMxMTEuMzMzMDA0LDI0NS45NzEzMTYgMTM0LjQyMTQxMSwyNDYuMjE4MDA3IDE3NC4zNzMyMzYsMjM4LjUyNDk3NSBDMTc0LjM3MzIzNiwyMzguNTI0OTc1IDE3OS44OTkxMTMsMjQ0LjEyNzE4NSAxODguNTg4MjE4LDI0Ny4xOTA4MDcgQzEwNi44NDEzNjcsMjcxLjA5NDY5MSAxNS43OTAwOCwyNDkuMDc1ODk4IDc0LjI5MjEzMDksMjI5LjY1ODk5NiIvPjxwYXRoIGQ9Ik0xNDMuOTQxODE4LDE2NS41MTQ3MDUgQzE2MC42MDEzNjcsMTg0LjY5NTE1NiAxMzkuNTY0Njg0LDIwMS45NTUxNDIgMTM5LjU2NDY4NCwyMDEuOTU1MTQyIEMxMzkuNTY0Njg0LDIwMS45NTUxNDIgMTgxLjg2NjEyNCwxODAuMTE3ODc2IDE2Mi40Mzg5ODIsMTUyLjc3MjQyMiBDMTQ0LjI5NDYzMywxMjcuMjcxMDk4IDEzMC4zODAzMzUsMTE0LjYwMDQ5NSAyMDUuNzA2NzA1LDcwLjkxMzg2MTggQzIwNS43MDY3MDUsNzAuOTEzODYxOCA4Ny40NjkxNDkxLDEwMC40NDQxNiAxNDMuOTQxODE4LDE2NS41MTQ3MDUiLz48cGF0aCBkPSJNMjMzLjM2NDAxNSwyOTUuNDQxNjg3IEMyMzMuMzY0MDE1LDI5NS40NDE2ODcgMjQzLjEzMTExMywzMDMuNDg5Mzk2IDIyMi42MDczNiwzMDkuNzE1MzE2IEMxODMuNTgwODU4LDMyMS41Mzc4NjIgNjAuMTc0ODk0NSwzMjUuMTA3ODk4IDI1Ljg5MzIzNjQsMzEwLjE4NjM1NiBDMTMuNTY5ODYxOCwzMDQuODI1MjUxIDM2LjY3OTY4LDI5Ny4zODU0MjUgNDMuOTQ5MTQ5MSwyOTUuODI0MjkxIEM1MS41MzA0NzI3LDI5NC4xODAzMDUgNTUuODYyOTIzNiwyOTQuNDg2NTc1IDU1Ljg2MjkyMzYsMjk0LjQ4NjU3NSBDNDIuMTU4MDgsMjg0LjgzMjExNiAtMzIuNzE5NTkyNywzMTMuNDQzNjA3IDE3LjgyODc3MDksMzIxLjYzNzQ2OSBDMTU1LjY4MTUxMywzNDMuOTkzMjUxIDI2OS4xMjExNjQsMzExLjU3MDYxOCAyMzMuMzY0MDE1LDI5NS40NDE2ODciLz48cGF0aCBkPSJNODguOTAwODg3MywxOTAuNDc5ODI1IEM4OC45MDA4ODczLDE5MC40Nzk4MjUgMjYuMTI4NzU2NCwyMDUuMzg5MjY1IDY2LjY3MTcwOTEsMjEwLjgwMzQzMyBDODMuNzkwMTk2NCwyMTMuMDk1MzMxIDExNy45MTU0NjIsMjEyLjU3NjgxNSAxNDkuNzAyMjg0LDIwOS45MTM0ODQgQzE3NS42ODAyMzMsMjA3LjcyMjEyNCAyMDEuNzY1MjM2LDIwMy4wNjI5MjQgMjAxLjc2NTIzNiwyMDMuMDYyOTI0IEMyMDEuNzY1MjM2LDIwMy4wNjI5MjQgMTkyLjYwNTA5MSwyMDYuOTg1Nzc1IDE4NS45Nzc5NDksMjExLjUxMDkyNCBDMTIyLjIzMzk0OSwyMjguMjc1NjY1IC0wLjkwNzYzNjM2NCwyMjAuNDc2NTA5IDM0LjU0MzI0MzYsMjAzLjMyODIzMyBDNjQuNTI0MTAxOCwxODguODM1ODQgODguOTAwODg3MywxOTAuNDc5ODI1IDg4LjkwMDg4NzMsMTkwLjQ3OTgyNSIvPjxwYXRoIGQ9Ik0yMDEuNTA2NDQ0LDI1My40MjIzMTMgQzI2Ni4zMDUxNjQsMjE5Ljc1MDQgMjM2LjM0NDc4NSwxODcuMzkyIDIxNS40MzI4NDQsMTkxLjc1MTQ0NyBDMjEwLjMwNzI1OCwxOTIuODE4MjY5IDIwOC4wMjE4NzYsMTkzLjc0MjY2MiAyMDguMDIxODc2LDE5My43NDI2NjIgQzIwOC4wMjE4NzYsMTkzLjc0MjY2MiAyMDkuOTI0NjU1LDE5MC43NjE4OTEgMjEzLjU1ODkyNCwxODkuNDcxNjUxIEMyNTQuOTI5NDU1LDE3NC45MjcxMjcgMjg2Ljc0NjA2NSwyMzIuMzY4ODczIDIwMC4yMDQxMDIsMjU1LjExOTM2IEMyMDAuMjA0MTAyLDI1NS4xMjAyOTEgMjAxLjIwNjY5MSwyNTQuMjIzODI1IDIwMS41MDY0NDQsMjUzLjQyMjMxMyIvPjxwYXRoIGQ9Ik0xNjIuNDM4OTgyLDAuMzcxNDMyNzI3IEMxNjIuNDM4OTgyLDAuMzcxNDMyNzI3IDE5OC4zMjU1MjcsMzYuMjcwMDggMTI4LjQwMjE1Myw5MS40NzIwNTgyIEM3Mi4zMzA3MDU1LDEzNS43NTM1NDIgMTE1LjYxNjExNiwxNjEuMDAxNjU4IDEyOC4zNzg4OCwxODkuODQ4NjY5IEM5NS42NDkwNDczLDE2MC4zMTgzNzEgNzEuNjI5NzMwOSwxMzQuMzIyNzM1IDg3Ljc0Mzc2NzMsMTEwLjEyODQwNyBDMTExLjM5NTM3NSw3NC42MTMyOTQ1IDE3Ni45MTgzNDIsNTcuMzk0MjY5MSAxNjIuNDM4OTgyLDAuMzcxNDMyNzI3Ii8+PHBhdGggZD0iTTk1LjI2ODMwNTUsMzQ0LjY2NTM2NyBDMTU3LjQ2Njk5NiwzNDguNjQ2ODY1IDI1Mi45ODAxMzEsMzQyLjQ1NjMyIDI1NS4yNDIyNCwzMTMuMDI1NjI5IEMyNTUuMjQyMjQsMzEzLjAyNTYyOSAyNTAuODkzOTY0LDMyNC4xODI1NzUgMjAzLjgzODM3MSwzMzMuMDQyOTY3IEMxNTAuNzUwNDg3LDM0My4wMzM0ODQgODUuMjc0MDY1NSwzNDEuODY3MDU1IDQ2LjQzOTMzMDksMzM1LjQ2NDI2MiBDNDYuNDQwMjYxOCwzMzUuNDYzMzMxIDU0LjM4OTI5NDUsMzQyLjA0MzkyNyA5NS4yNjgzMDU1LDM0NC42NjUzNjciLz48L3N2Zz4=&style=for-the-badge&logoColor=white&logoSize=auto" />
+          <img className="h-5" src="https://img.shields.io/badge/kafka-231F20?logo=apache%20kafka&style=for-the-badge&logoColor=white" />
+          <img className="h-5" src="https://img.shields.io/badge/memcached-2a9791.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSI5MCAtMjAwIDMzMCAxIj48cGF0aCBkPSJNMTEwLjQ4OC0zNTUuNDk3Qzg1LjM0LTE5Ni4wNjIgOTguNDk3LTQ2LjggOTguNDk3LTQ2LjhoNzguNjNjLTcuNDgtMzkuODAyLTM0LjMyLTIyMS42NDItMTEuOTkzLTIyMi4yNCAxMS45NjYgMS45IDY2LjY0IDE1NC4yNjcgNjYuNjQgMTU0LjI2N3MxMi4wNC0xLjUgMjQuMTU1LTEuNSAyNC4xNiAxLjUgMjQuMTYgMS41IDU0LjY4LTE1Mi4zNyA2Ni42NC0xNTQuMjY3YzIyLjM0LjU5OC00LjUwNSAxODIuNDM4LTExLjk4IDIyMi4yNGg3OC42MzNzMTMuMTYyLTE0OS4yNzItMTItMzA4LjcwNmgtNzIuOGMtMTMuODU3LjE2Mi02Ni41OCA5Mi42My03Mi42NCA5Mi42M3MtNTguNzg0LTkyLjQ1Ny03Mi42NC05Mi42MnoiIGZpbGw9IndoaXRlIi8+PHBhdGggZD0iTTI0MC40MjItNjUuNGMwIDEwLjI3OC04LjMzMyAxOC42LTE4LjYxMiAxOC42cy0xOC42LTguMzMzLTE4LjYtMTguNiA4LjMzMy0xOC42MTIgMTguNi0xOC42MTIgMTguNjEyIDguMzMyIDE4LjYxMiAxOC42MTJ6IiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik0zMDguNjYtNjUuNGMwIDEwLjI3OC04LjMzMiAxOC42LTE4LjYgMTguNnMtMTguNi04LjMzMy0xOC42LTE4LjYgOC4zMjItMTguNjEyIDE4LjYwNC0xOC42MTIgMTguNjA0IDguMzMyIDE4LjYwNCAxOC42MTJ6IiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==&style=for-the-badge&logoColor=white&logoSize=auto" />
+          <img className="h-5" src="https://img.shields.io/badge/protocol%20buffers-4081ec.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iNTEyIiB3aWR0aD0iNTEyIiB2aWV3Qm94PSIxMCAwIDM5MCAzMDAiIGZpbGw9IndoaXRlIj48cGF0aCBkPSJtNTggODEgMzMtNDVoOTBsLTc4IDEwNWgtNDV6IiAvPjxwYXRoIGQ9Im0zMDIgMTM2aDQ3djYxbC0zNCA0NGgtODh6IiAvPjxwYXRoIGQ9Im0xOSAxMzljMC01LjQxNTEgMC4wOTY3Mi01LjQ1NCAzOS01OGwxMjMgMTYwaC04OGMtNzMuOTU1LTk1Ljc2NC03NC05NS44NzgtNzQtMTAyeiIgLz48cGF0aCBkPSJtMjI3IDM2aDg3YzcyLjggOTUuMTE4IDc1Ljk0OSA5OC42MzUgNzYgMTAzIDAuMDUxMyA0LjM2NDUtMC42MzUzOSA2LjM2MjItNDEgNTh6IiAvPjwvc3ZnPg==&style=for-the-badge&logoColor=white&logoSize=auto" />
+          <img className="h-5" src="https://img.shields.io/badge/grafana-F46800?logo=grafana&style=for-the-badge&logoColor=white" />
+          </div>
+        <div className="block h-full rounded-lg md:pl-5">
+            <div className="p-3 flex flex-col text-xs md:text-sm font-medium text-gray-900 dark:text-gray-100 gap-y-1">
+              Automation Observability Backend team, built real-time execution streaming, event query, and issue management infrastructure for high-throughput automation workflows
+            </div>
+        </div>
+      </article>
+    </div>
+  )
+}
+export function EAProjectCard( ){
+  return (
+    <div className="flex justify-left p-2">
+      <article className="max-w-5xl w-full">
+          <div className="space-y-2 pb-2">
+            <div className="flex items-center justify-start gap-2">
+              <img src="./ea.svg" width={32} className="rounded-lg" />
+              <h3 className="text-lg md:text-xl font-semibold tracking-tighter">Electronic Arts (EA)</h3>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm md:text-base tracking-tighter">Software Engineer Intern</h3>
+              <h5 className="text-xs md:text-sm tracking-tighter">June 2025 - September 2025</h5>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-start justify-start gap-1 pt-2 pb-3">
           <img className="h-5" src="https://img.shields.io/badge/typescript-3178C6?logo=typescript&style=for-the-badge&logoColor=white" />
-          <img className="h-5" src="https://img.shields.io/badge/webrtc-333333?logo=webrtc&style=for-the-badge&logoColor=white" />
-          <img className="h-5" src="https://img.shields.io/badge/bun-000000?logo=bun&style=for-the-badge&logoColor=white" />
           <img className="h-5" src="https://img.shields.io/badge/c++-00599C?logo=cplusplus&style=for-the-badge&logoColor=white" />
+          <img className="h-5" src="https://img.shields.io/badge/directx-71a900.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iNTAwIiB3aWR0aD0iMTIwMCIgdmlld0JveD0iLTEwIDAgODQwIDMwMC44Mjg1IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTY2LjQ5NyA2OS44NDFoLTcuNTgzVjI2LjE1NmMwLTMuNDUxLjIxMS03LjY3NC42MzYtMTIuNjY5aC0uMTgyYy0uNzI3IDIuOTM3LTEuMzc4IDUuMDQxLTEuOTUzIDYuMzEyTDM1LjE2NCA2OS44NDFIMzEuNDRMOS4yMzUgMjAuMTYyYy0uNjM2LTEuNDUzLTEuMjg3LTMuNjc4LTEuOTUzLTYuNjc1aC0uMTgxYy4yNDIgMi42MDQuMzYzIDYuODU3LjM2MyAxMi43NnY0My41OTRILjEwN1Y0LjcyM2gxMC4wODFsMTkuOTggNDUuNDFjMS41NDQgMy40ODEgMi41NDMgNi4wODUgMi45OTcgNy44MTFoLjI3MmMxLjMwMS0zLjU3MiAyLjM0Ni02LjIzNiAzLjEzMy03Ljk5Mkw1Ni45NjEgNC43MjNoOS41MzZ6bTE5LjkzNS01OC4zMDdjLTEuMzMzIDAtMi40NjgtLjQ1NC0zLjQwNi0xLjM2Mi0uOTM4LS45MDgtMS40MDgtMi4wNTktMS40MDgtMy40NTFzLjQ2OS0yLjU1IDEuNDA4LTMuNDc0Yy45MzgtLjkyMyAyLjA3My0xLjM4NSAzLjQwNi0xLjM4NSAxLjM2MiAwIDIuNTIxLjQ2MiAzLjQ3NCAxLjM4NS45NTQuOTIzIDEuNDMxIDIuMDgyIDEuNDMxIDMuNDc0IDAgMS4zMzMtLjQ3NyAyLjQ2OC0xLjQzMSAzLjQwNi0uOTUzLjkzOC0yLjExMiAxLjQwNy0zLjQ3NCAxLjQwN3ptMy42MzMgNTguMzA3aC03LjQ0N3YtNDYuNWg3LjQ0N3ptNDYuNzcyLTIuMTM0Yy0zLjU3MiAyLjE0OS03LjgxMSAzLjIyNC0xMi43MTUgMy4yMjQtNi42MyAwLTExLjk4MS0yLjE1Ny0xNi4wNTMtNi40NzEtNC4wNzItNC4zMTQtNi4xMDctOS45MDctNi4xMDctMTYuNzc5IDAtNy42NTkgMi4xOTUtMTMuODEyIDYuNTg0LTE4LjQ1OSA0LjM4OS00LjY0NyAxMC4yNDctNi45NzEgMTcuNTc0LTYuOTcxIDQuMDg3IDAgNy42ODkuNzU3IDEwLjgwOCAyLjI3MXY3LjYyOWMtMy40NTEtMi40MjItNy4xNDUtMy42MzMtMTEuMDgtMy42MzMtNC43NTMgMC04LjY1IDEuNzAzLTExLjY5MyA1LjEwOC0zLjA0MiAzLjQwNi00LjU2MyA3Ljg3OS00LjU2MyAxMy40MTkgMCA1LjQ0OSAxLjQzMSA5Ljc0OCA0LjI5MSAxMi44OTYgMi44NjEgMy4xNDkgNi42OTggNC43MjMgMTEuNTEyIDQuNzIzIDQuMDU3IDAgNy44NzEtMS4zNDcgMTEuNDQzLTQuMDQydjcuMDg1em0zNS41MTEtMzYuODI4Yy0xLjMwMi0uOTk5LTMuMTc5LTEuNDk5LTUuNjMxLTEuNDk5LTMuMTc5IDAtNS44MzUgMS40OTktNy45NyA0LjQ5Ni0yLjEzNCAyLjk5Ny0zLjIwMSA3LjA4NC0zLjIwMSAxMi4yNjF2MjMuNzA0aC03LjQ0N3YtNDYuNWg3LjQ0N3Y5LjU4MmguMTgyYzEuMDYtMy4yNyAyLjY3OS01LjgyIDQuODU5LTcuNjUyIDIuMTgtMS44MzEgNC42MTYtMi43NDcgNy4zMTEtMi43NDcgMS45MzcgMCAzLjQyMS4yMTIgNC40NS42MzZ6bTI2LjI5MyA0MC4wNTJjLTYuODczIDAtMTIuMzU5LTIuMTcyLTE2LjQ2MS02LjUxNy00LjEwMi00LjM0NC02LjE1My0xMC4xMDQtNi4xNTMtMTcuMjc4IDAtNy44MTEgMi4xMzQtMTMuOTExIDYuNDAzLTE4LjMgNC4yNjktNC4zODkgMTAuMDM2LTYuNTg0IDE3LjMwMS02LjU4NCA2LjkzMiAwIDEyLjM0NCAyLjEzNCAxNi4yMzQgNi40MDMgMy44OSA0LjI2OSA1LjgzNSAxMC4xODggNS44MzUgMTcuNzU1IDAgNy40MTctMi4wOTcgMTMuMzU4LTYuMjkgMTcuODIzcy05LjgxNiA2LjY5OC0xNi44NjkgNi42OTh6bS41NDUtNDIuNDEzYy00Ljc4NCAwLTguNTY3IDEuNjI3LTExLjM1MyA0Ljg4Mi0yLjc4NiAzLjI1NC00LjE3OCA3Ljc0Mi00LjE3OCAxMy40NjQgMCA1LjUxIDEuNDA4IDkuODU0IDQuMjIzIDEzLjAzMyAyLjgxNSAzLjE3OSA2LjU4NCA0Ljc2OCAxMS4zMDcgNC43NjggNC44MTMgMCA4LjUxNC0xLjU1OSAxMS4xMDMtNC42NzcgMi41ODgtMy4xMTggMy44ODItNy41NTMgMy44ODItMTMuMzA1IDAtNS44MTMtMS4yOTQtMTAuMjkyLTMuODgyLTEzLjQ0MS0yLjU4OC0zLjE1LTYuMjg5LTQuNzI0LTExLjEwMi00LjcyNHptMzEuNjk2IDM5LjY0M3YtNy45OTJjNC4wNTcgMi45OTcgOC41MjEgNC40OTYgMTMuMzk2IDQuNDk2IDYuNTM5IDAgOS44MDktMi4xOCA5LjgwOS02LjUzOSAwLTEuMjQxLS4yOC0yLjI5My0uODQtMy4xNTYtLjU2MS0uODYyLTEuMzE3LTEuNjI3LTIuMjcxLTIuMjkzLS45NTQtLjY2Ni0yLjA3NC0xLjI2NC0zLjM2LTEuNzk0YTIyMy4wMSAyMjMuMDEgMCAwMC00LjE1NS0xLjY1N2MtMi4wNTktLjgxNy0zLjg2OC0xLjY0Mi01LjQyNy0yLjQ3NS0xLjU1OS0uODMzLTIuODYtMS43NzEtMy45MDUtMi44MTVhMTAuNDY4IDEwLjQ2OCAwIDAxLTIuMzYxLTMuNTY1Yy0uNTMtMS4zMzItLjc5NC0yLjg5MS0uNzk0LTQuNjc3IDAtMi4xOC41LTQuMTA5IDEuNDk5LTUuNzkuOTk5LTEuNjggMi4zMzEtMy4wODggMy45OTYtNC4yMjMgMS42NjUtMS4xMzYgMy41NjQtMS45OTEgNS42OTktMi41NjZhMjUuMjgyIDI1LjI4MiAwIDAxNi42MDctLjg2M2M0LjAyNiAwIDcuNjI5LjY5NyAxMC44MDggMi4wODl2Ny41MzhjLTMuNDIxLTIuMjQtNy4zNTYtMy4zNi0xMS44MDctMy4zNi0xLjM5MyAwLTIuNjQ5LjE1OS0zLjc2OS40NzctMS4xMi4zMTgtMi4wODIuNzY1LTIuODg0IDEuMzQtLjgwMi41NzUtMS40MjMgMS4yNjQtMS44NjEgMi4wNjZhNS40NDIgNS40NDIgMCAwMC0uNjU5IDIuNjU2YzAgMS4yMTEuMjE5IDIuMjI1LjY1OSAzLjA0Mi40MzguODE3IDEuMDgyIDEuNTQ0IDEuOTMgMi4xOC44NDcuNjM2IDEuODc3IDEuMjExIDMuMDg4IDEuNzI2IDEuMjEuNTE1IDIuNTg4IDEuMDc1IDQuMTMyIDEuNjggMi4wNTkuNzg4IDMuOTA1IDEuNTk3IDUuNTQgMi40MyAxLjYzNS44MzMgMy4wMjcgMS43NzEgNC4xNzggMi44MTVhMTEuMDEyIDExLjAxMiAwIDAxMi42NTcgMy42MWMuNjIgMS4zNjIuOTMxIDIuOTgyLjkzMSA0Ljg1OSAwIDIuMzAxLS41MDcgNC4yOTktMS41MjEgNS45OTQtMS4wMTQgMS42OTYtMi4zNjkgMy4xMDQtNC4wNjQgNC4yMjMtMS42OTYgMS4xMi0zLjY0OCAxLjk1My01Ljg1OCAyLjQ5OC0yLjIxLjU0NS00LjUyNi44MTctNi45NDguODE3LTQuNzg2LS4wMDEtOC45MzMtLjkyNS0xMi40NDUtMi43NzF6bTYxLjcxMyAyLjc3Yy02Ljg3MyAwLTEyLjM1OS0yLjE3Mi0xNi40NjItNi41MTctNC4xMDMtNC4zNDQtNi4xNTMtMTAuMTA0LTYuMTUzLTE3LjI3OCAwLTcuODExIDIuMTM1LTEzLjkxMSA2LjQwMy0xOC4zIDQuMjY5LTQuMzg5IDEwLjAzNi02LjU4NCAxNy4zMDItNi41ODQgNi45MzIgMCAxMi4zNDQgMi4xMzQgMTYuMjMzIDYuNDAzIDMuODg5IDQuMjY5IDUuODM1IDEwLjE4OCA1LjgzNSAxNy43NTUgMCA3LjQxNy0yLjA5NiAxMy4zNTgtNi4yODkgMTcuODIzcy05LjgxNiA2LjY5OC0xNi44NjkgNi42OTh6bS41NDUtNDIuNDEzYy00Ljc4NCAwLTguNTY4IDEuNjI3LTExLjM1NCA0Ljg4Mi0yLjc4NiAzLjI1NS00LjE3OCA3Ljc0Mi00LjE3OCAxMy40NjQgMCA1LjUxIDEuNDA4IDkuODU0IDQuMjI0IDEzLjAzMyAyLjgxNiAzLjE3OSA2LjU4NSA0Ljc2OCAxMS4zMDggNC43NjggNC44MTMgMCA4LjUxNC0xLjU1OSAxMS4xMDMtNC42NzcgMi41ODgtMy4xMTggMy44ODItNy41NTMgMy44ODItMTMuMzA1IDAtNS44MTMtMS4yOTQtMTAuMjkyLTMuODgyLTEzLjQ0MS0yLjU4OS0zLjE1LTYuMjktNC43MjQtMTEuMTAzLTQuNzI0em01NS44MDktMjAuOThjLTEuNDUzLS44MTctMy4xMDQtMS4yMjYtNC45NDktMS4yMjYtNS4yMDggMC03LjgxMSAzLjI4NS03LjgxMSA5Ljg1NHY3LjE3NWgxMC44OTh2Ni4zNTdoLTEwLjg5OHY0MC4xNDNoLTcuNDAyVjI5LjY5OGgtNy45NDd2LTYuMzU3aDcuOTQ3di03LjUzOGMwLTQuODc0IDEuNDA4LTguNzI2IDQuMjIzLTExLjU1N0MzMzUuODI2IDEuNDE2IDMzOS4zMzYgMCAzNDMuNTQ0IDBjMi4yNzEgMCA0LjA3Mi4yNzIgNS40MDQuODE3djYuNzIxem0yOS4zNzkgNjEuODQ5Yy0xLjc1Ni45NjktNC4wNzEgMS40NTMtNi45NDcgMS40NTMtOC4xNDQgMC0xMi4yMTUtNC41NDEtMTIuMjE1LTEzLjYyM1YyOS42OThoLTcuOTkydi02LjM1N2g3Ljk5MlYxMS45ODhsNy40NDctMi40MDdWMjMuMzRoMTEuNzE1djYuMzU3aC0xMS43MTVWNTUuOWMwIDMuMTE4LjUyOSA1LjM0MyAxLjU4OSA2LjY3NSAxLjA2IDEuMzMzIDIuODE1IDEuOTk4IDUuMjY4IDEuOTk4IDEuODc3IDAgMy40OTctLjUxNSA0Ljg1OC0xLjU0NHpNMCAyNjQuMjQyVjg2LjM5M2g0OS4xMTNjNjIuNjcyIDAgOTQuMDEgMjguODk3IDk0LjAxIDg2LjY5MyAwIDI3LjQ1MS04LjcwMyA0OS41MDYtMjYuMTA3IDY2LjE2Ni0xNy40MDYgMTYuNjYyLTQwLjcwMSAyNC45OS02OS44ODcgMjQuOTl6bTIwLjgzNi0xNTguOTk3djE0MC4xNDZoMjYuNTQxYzIzLjMxNiAwIDQxLjQ2NC02LjI0MiA1NC40NDYtMTguNzI3IDEyLjk4LTEyLjQ4NCAxOS40NzItMzAuMTggMTkuNDcyLTUzLjA4MiAwLTQ1LjU1OC0yNC4yMjctNjguMzM3LTcyLjY3OC02OC4zMzdIMjAuODM2em0xNjQuOTUxLS4yNDhjLTMuNjM5IDAtNi43NC0xLjI0LTkuMzAyLTMuNzIxLTIuNTY0LTIuNDgtMy44NDUtNS42MjItMy44NDUtOS40MjYgMC0zLjgwMiAxLjI4MS02Ljk2NSAzLjg0NS05LjQ4OCAyLjU2Mi0yLjUyMSA1LjY2My0zLjc4MyA5LjMwMi0zLjc4MyAzLjcyMSAwIDYuODgzIDEuMjYyIDkuNDg4IDMuNzgzIDIuNjA0IDIuNTIzIDMuOTA3IDUuNjg2IDMuOTA3IDkuNDg4IDAgMy42MzktMS4zMDIgNi43NC0zLjkwNyA5LjMwMi0yLjYwNSAyLjU2NC01Ljc2NyAzLjg0NS05LjQ4OCAzLjg0NXptOS45MjIgMTU5LjI0NWgtMjAuMzR2LTEyN2gyMC4zNHpNMzAzLjExMyAxNTcuODNjLTMuNTU2LTIuNzI5LTguNjgyLTQuMDkyLTE1LjM3OS00LjA5Mi04LjY4MiAwLTE1LjkzOCA0LjA5Mi0yMS43NjYgMTIuMjc3LTUuODMgOC4xODYtOC43NDQgMTkuMzQ4LTguNzQ0IDMzLjQ4NnY2NC43NGgtMjAuMzR2LTEyN2gyMC4zNHYyNi4xN2guNDk2YzIuODk0LTguOTMgNy4zMTctMTUuODk1IDEzLjI3MS0yMC44OTggNS45NTMtNS4wMDIgMTIuNjA3LTcuNTA0IDE5Ljk2OC03LjUwNCA1LjI5IDAgOS4zNDMuNTggMTIuMTU0IDEuNzM2em0xMjAuNzk5IDQ3Ljk5OGgtODkuNjY4Yy4zMjkgMTQuMTM5IDQuMTM0IDI1LjA1MyAxMS40MSAzMi43NDIgNy4yNzQgNy42ODkgMTcuMjggMTEuNTMzIDMwLjAxNCAxMS41MzMgMTQuMzA0IDAgMjcuNDUtNC43MTMgMzkuNDQtMTQuMTM5djE5LjFjLTExLjE2MiA4LjEwNS0yNS45MjEgMTIuMTU0LTQ0LjI3NyAxMi4xNTQtMTcuOTQyIDAtMzIuMDQxLTUuNzY2LTQyLjI5Mi0xNy4zMDEtMTAuMjUzLTExLjUzMy0xNS4zNzktMjcuNzYtMTUuMzc5LTQ4LjY4IDAtMTkuNzYgNS42MDEtMzUuODYxIDE2LjgwNi00OC4zMDcgMTEuMjAyLTEyLjQ0MyAyNS4xMTQtMTguNjY2IDQxLjczMy0xOC42NjYgMTYuNjE5IDAgMjkuNDc1IDUuMzc2IDM4LjU3MSAxNi4xMjMgOS4wOTYgMTAuNzUgMTMuNjQzIDI1LjY3NCAxMy42NDMgNDQuNzczdjEwLjY2OHptLTIwLjgzNi0xNy4yNGMtLjA4Mi0xMS43MzgtMi45MTQtMjAuODc3LTguNDk2LTI3LjQwOC01LjU4LTYuNTMxLTEzLjMzMi05Ljc5OS0yMy4yNTMtOS43OTktOS41OTMgMC0xNy43MzUgMy40MzItMjQuNDMzIDEwLjI5NS02LjY5OCA2Ljg2My0xMC44MzMgMTUuODM0LTEyLjQwMiAyNi45MTJ6bTEzOC4xNjIgNjkuODI2Yy05Ljc1NiA1Ljg2OS0yMS4zMzIgOC44MDUtMzQuNzI3IDguODA1LTE4LjEwNyAwLTMyLjcyMy01Ljg5MS00My44NDItMTcuNjcyLTExLjEyMS0xMS43ODMtMTYuNjgyLTI3LjA1Ny0xNi42ODItNDUuODI4IDAtMjAuOTE2IDUuOTk0LTM3LjcyMyAxNy45ODQtNTAuNDE0IDExLjk4Ni0xMi42OTEgMjcuOTg2LTE5LjAzOSA0Ny45OTYtMTkuMDM5IDExLjE2MiAwIDIxLjAwMiAyLjA2OCAyOS41MTggNi4yMDF2MjAuODM2Yy05LjQyNi02LjYxMy0xOS41MTQtOS45MjItMzAuMjYyLTkuOTIyLTEyLjk4IDAtMjMuNjI3IDQuNjUyLTMxLjkzNiAxMy45NTMtOC4zMTEgOS4zMDMtMTIuNDY1IDIxLjUxOC0xMi40NjUgMzYuNjQ4IDAgMTQuODgzIDMuOTA2IDI2LjYyNSAxMS43MjEgMzUuMjIzIDcuODEzIDguNjAyIDE4LjI5MyAxMi44OTggMzEuNDM5IDEyLjg5OCAxMS4wOCAwIDIxLjQ5OC0zLjY3OCAzMS4yNTQtMTEuMDM3djE5LjM0OHptODkuNjcgNC41ODhjLTQuNzk3IDIuNjQ2LTExLjEyMSAzLjk2OS0xOC45NzcgMy45NjktMjIuMjQyIDAtMzMuMzYxLTEyLjQwMi0zMy4zNjEtMzcuMjA3di03NS4xNThoLTIxLjgyOHYtMTcuMzYzaDIxLjgyOHYtMzEuMDA1bDIwLjM0LTYuNTczdjM3LjU3OWgzMS45OTh2MTcuMzYzSDU5OC45MXY3MS41NjNjMCA4LjUxNiAxLjQ0NSAxNC41OTQgNC4zNCAxOC4yMyAyLjg5NSAzLjY0MSA3LjY4OSA1LjQ1NyAxNC4zODcgNS40NTcgNS4xMjcgMCA5LjU1MS0xLjQwNCAxMy4yNzEtNC4yMTd6bTE1Mi42NzIgMS4yNGgtMjUuNDI0bC00MC45MjgtNjguMDg4Yy0xLjI0LTIuMDY2LTIuNjA1LTUuMDAyLTQuMDk0LTguODA3aC0uNDk2Yy0uODI2IDEuOTA0LTIuMjMyIDQuODM4LTQuMjE3IDguODA3bC00Mi4xNjggNjguMDg4aC0yNS41NDlsNTkuNTMxLTg5LjQyLTU0LjgxOC04OC40MjloMjUuNTQ5bDM2LjM0IDYyLjUwN2ExMjYuMDg0IDEyNi4wODQgMCAwMTYuMzI0IDEyLjQwMmguNDk2YzIuNjQ2LTUuNDU3IDQuOTYxLTkuNzU0IDYuOTQ1LTEyLjg5OEw3NTguOSA4Ni4zOTNoMjMuOTM2bC01NS45MzQgODguMTgxek0zOTUuMDQ2IDM0Ljc4N2MtMy40NDIgMC02LjM3Ny0xLjIxNC04LjgwNy0zLjY0NC0yLjQzLTIuNDI5LTMuNjQ0LTUuMzY1LTMuNjQ0LTguODA3czEuMjE0LTYuMzc3IDMuNjQ0LTguODA3YzIuNDI5LTIuNDI5IDUuMzY1LTMuNjQ0IDguODA3LTMuNjQ0IDMuNDMyIDAgNi4zNjEgMS4yMTUgOC43OTEgMy42NDQgMi40MyAyLjQzIDMuNjQ1IDUuMzY1IDMuNjQ1IDguODA3cy0xLjIxNSA2LjM3OC0zLjY0NSA4LjgwN2MtMi40MjkgMi40My01LjM1OSAzLjY0NC04Ljc5MSAzLjY0NHptMC0yMy40NDFjLTMuMDMyIDAtNS42MjIgMS4wNzQtNy43NjkgMy4yMjEtMi4xNDcgMi4xNDctMy4yMjEgNC43MzctMy4yMjEgNy43NyAwIDMuMDMzIDEuMDczIDUuNjIgMy4yMjEgNy43NjEgMi4xNDcgMi4xNDIgNC43MzcgMy4yMTIgNy43NjkgMy4yMTIgMy4wMzMgMCA1LjYyLTEuMDcxIDcuNzYyLTMuMjEyIDIuMTQyLTIuMTQxIDMuMjEzLTQuNzI5IDMuMjEzLTcuNzYxcy0xLjA3MS01LjYyMi0zLjIxMy03Ljc3Yy0yLjE0MS0yLjE0OC00LjcyOC0zLjIyMS03Ljc2Mi0zLjIyMXptNi4wNDMgMTguNzc2SDM5OC40bC0xLjcyNy0zLjgwMmMtLjg3NC0xLjkwMy0xLjgxNC0yLjg1NS0yLjgyMi0yLjg1NWgtMS40NjF2Ni42NTdoLTIuMjA4VjE0LjI4NGg0LjQ1YzEuODQ4IDAgMy4yNzIuMzg4IDQuMjc0IDEuMTYyIDEuMDAxLjc3NSAxLjUwMyAxLjgyNiAxLjUwMyAzLjE1NCAwIDEuMDg1LS4zNTIgMi4wMDktMS4wNTUgMi43NzItLjcwMy43NjMtMS42ODYgMS4yNzgtMi45NDcgMS41NDR2LjA2NmMuODc1LjE4OCAxLjc0NCAxLjE2MiAyLjYwNyAyLjkyMnptLTguNjk4LTEzLjk0NXY1LjQxMmgyLjM3NWMyLjE4IDAgMy4yNy0uOTA3IDMuMjctMi43MjMgMC0uOTc0LS4yOTMtMS42NjYtLjg3OS0yLjA3NS0uNTg4LS40MDktMS41MTgtLjYxNC0yLjc4OS0uNjE0em00MDQuNjgyIDk2LjUwOGMtMy40NDIgMC02LjM3OC0xLjIxNC04LjgwOC0zLjY0NC0yLjQzLTIuNDI5LTMuNjQ0LTUuMzY1LTMuNjQ0LTguODA3czEuMjE0LTYuMzc3IDMuNjQ0LTguODA3YzIuNDMtMi40MjkgNS4zNjUtMy42NDQgOC44MDgtMy42NDQgMy40MzEgMCA2LjM2IDEuMjE1IDguNzkgMy42NDQgMi40MyAyLjQzIDMuNjQ1IDUuMzY1IDMuNjQ1IDguODA3cy0xLjIxNSA2LjM3OC0zLjY0NSA4LjgwN2MtMi40MyAyLjQzLTUuMzYgMy42NDQtOC43OSAzLjY0NHptMC0yMy40NDFjLTMuMDMyIDAtNS42MjIgMS4wNzQtNy43NyAzLjIyMS0yLjE0NyAyLjE0Ny0zLjIyMSA0LjczNy0zLjIyMSA3Ljc3IDAgMy4wMzMgMS4wNzMgNS42MiAzLjIyMSA3Ljc2MXM0LjczNyAzLjIxMiA3Ljc3IDMuMjEyYzMuMDMzIDAgNS42Mi0xLjA3MSA3Ljc2MS0zLjIxMiAyLjE0My0yLjE0MiAzLjIxMy00LjcyOSAzLjIxMy03Ljc2MXMtMS4wNy01LjYyMi0zLjIxMy03Ljc3Yy0yLjE0MS0yLjE0OC00LjcyOS0zLjIyMS03Ljc2MS0zLjIyMXptNi4wNDMgMTguNzc2aC0yLjY4OWwtMS43MjctMy44MDJjLS44NzQtMS45MDMtMS44MTUtMi44NTUtMi44MjItMi44NTVoLTEuNDYxdjYuNjU3aC0yLjIwOFY5Mi4xODJoNC40NDljMS44NDggMCAzLjI3My4zODggNC4yNzUgMS4xNjIgMS4wMDEuNzc1IDEuNTAyIDEuODI2IDEuNTAyIDMuMTU0IDAgMS4wODUtLjM1MiAyLjAwOS0xLjA1NSAyLjc3Mi0uNzAzLjc2My0xLjY4NSAxLjI3OC0yLjk0NiAxLjU0NHYuMDY2Yy44NzQuMTg4IDEuNzQzIDEuMTYyIDIuNjA2IDIuOTIyem0tOC42OTktMTMuOTQ1djUuNDEyaDIuMzc0YzIuMTggMCAzLjI3MS0uOTA3IDMuMjcxLTIuNzIzIDAtLjk3NC0uMjk0LTEuNjY2LS44OC0yLjA3NS0uNTg3LS40MDktMS41MTctLjYxNC0yLjc4OS0uNjE0eiIvPjwvc3ZnPg==&style=for-the-badge&logoSize=auto" />
+          <img className="h-5" src="https://img.shields.io/badge/vue.js-4FC08D?logo=vue.js&style=for-the-badge&logoColor=white" />
+          <img className="h-5" src="https://img.shields.io/badge/go-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
           <img className="h-5" src="https://img.shields.io/badge/terraform-844FBA?logo=terraform&style=for-the-badge&logoColor=white" />
           </div>
         <div className="block h-full rounded-lg md:pl-5">
-            <div className="p-3 flex flex-col text-xs font-medium text-gray-900 dark:text-gray-100 gap-y-1">
-              <li>Built Node.js voice platform for 400+ concurrent Apex Legends tournament users with sub-50ms latency using WebRTC/SFU media routing, WebSocket signaling, and multi-tier state management</li>
-              <li>Engineered C++/DirectX overlay hooked into Windows compositor to display real-time voice indicators and announcements with &lt;1ms frame overhead and WebSocket synchronization</li>
-              <li>Automated tournament moderation via game events for real-time muting and channel routing</li>
+            <div className="p-3 flex flex-col text-xs md:text-sm font-medium text-gray-900 dark:text-gray-100 gap-y-1">
+              League Operations Esports team, built real-time voice, moderation, and overlay infrastructure for large-scale Apex Legends tournaments
             </div>
         </div>
       </article>
@@ -908,14 +929,14 @@ export function EAProjectCard( ){
 export function AuriStorProjectCard( ){
   return (
     <div className="flex justify-left p-2">
-      <article className="max-w-5xl">
+      <article className="max-w-5xl w-full">
           <div className="space-y-2 pb-2">
-            <h3 className="text-lg md:text-xl font-semibold tracking-tighter">Software Engineer Intern</h3>
+            <div className="flex items-center justify-start gap-2">
+              <img src="./auristor.jpg" width={32} className="rounded-lg" />
+              <h3 className="text-lg md:text-xl font-semibold tracking-tighter">AuriStor, Inc.</h3>
+            </div>
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center justify-start gap-2">
-                <img src="./auristor.jpg" width={32} className="rounded-lg" />
-                <h5 className="text-sm md:text-base tracking-tighter">AuriStor, Inc.</h5>
-              </div>
+              <h3 className="text-sm md:text-base tracking-tighter">Software Engineer Intern</h3>
               <h5 className="text-xs md:text-sm tracking-tighter ">March 2025 - May 2025</h5>
             </div>
           </div>
@@ -927,9 +948,8 @@ export function AuriStorProjectCard( ){
           <img className="h-5" src="https://img.shields.io/badge/ansible-EE0000?logo=ansible&style=for-the-badge&logoColor=white" />
           </div>
         <div className="block h-full rounded-lg md:pl-5">
-            <div className="p-3 flex flex-col text-xs font-medium text-gray-900 dark:text-gray-100 gap-y-1">
-              <li>Automated AuriStorFS distributed filesystem cluster provisioning with Ansible (75% faster than manual setup) and built Go Prometheus exporter for filesystem observability metrics</li>
-              <li>Implemented Kerberos-authenticated API endpoints with ACL permission controls for volume/file operations</li>
+            <div className="p-3 flex flex-col text-xs md:text-sm font-medium text-gray-900 dark:text-gray-100 gap-y-1">
+              Developed distributed filesystem automation and observability tooling for secure AuriStorFS deployments
             </div>
         </div>
       </article>

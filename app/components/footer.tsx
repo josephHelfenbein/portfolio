@@ -93,7 +93,7 @@ export default function Footer() {
             className="flex items-center transition-all hover:text-blue-800"
             rel="noopener noreferrer"
             target="_blank"
-            href="mailto:jhelfen000@citymail.cuny.edu"
+            href="mailto:josephhelfenbein@gmail.com"
           >
             <EmailIcon />
             <p className="ml-1 h-7">Contact</p>

@@ -1,7 +1,7 @@
 "use client"
 import Card from './components/card';
 import Footer from './components/footer';
-import {AuriStorProjectCard, EAProjectCard} from './components/project-cards';
+import {AuriStorProjectCard, EAProjectCard, GoogleProjectCard, HubSpotProjectCard, NVIDIAProjectCard} from './components/project-cards';
 import Links from './components/bottom-text';
 import { Suspense, useEffect, useState } from 'react';
 import { ScaleLoader } from 'react-spinners';
@@ -33,6 +33,9 @@ export default function Page() {
       <div className='flex flex-col justify-center items-center mb-24 mt-12'>
         <LabelItem label={"Work Experience"} />
         <div className='max-w-5xl backdrop-blur-lg p-4 shadow-lg rounded-xl'>
+          <NVIDIAProjectCard />
+          <GoogleProjectCard />
+          <HubSpotProjectCard />
           <EAProjectCard />
           <AuriStorProjectCard />
         </div>

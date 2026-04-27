@@ -24,7 +24,7 @@ export default function Card( ){
                 <hr className="my-6 border-gray-300 dark:border-gray-700" />
                 <p className="mt-5 text-xs md:text-sm font-medium text-gray-900 dark:text-gray-50">
                  Computer Science & Physics student working on graphics and systems programming in C++ and Vulkan. 
-Building rendering engines from scratch with custom memory allocators, collision systems, and real-time simulation. Also working on CUDA kernel optimization and distributed systems. Previously built real-time esports infrastructure at EA. Interested in performance optimization and how hardware architecture influences software design.
+Building rendering engines from scratch with custom memory allocators, collision systems, and real-time simulation. Also working on CUDA kernel optimization and distributed systems. Previously built real-time esports infrastructure at EA and distributed backend systems at HubSpot. Interested in performance optimization and how hardware architecture influences software design.
                 </p>
               </div>
             </article>
