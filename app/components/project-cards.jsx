@@ -64,7 +64,7 @@ function HackathonCard({imageSrc, projectName, languages, hackathon, githubLink,
     </motion.div>
   );
 }
-function ProjectCard({imageSrc, projectName, date, languages, githubLink, liveLink, description, previewImg, previewVideo}){
+function ProjectCard({imageSrc, projectName, date, languages, githubLink, liveLink, steamLink, description, previewImg, previewVideo}){
   const videoRef = useRef(null);
   useEffect(() => {
     const video = videoRef.current;
@@ -97,6 +97,17 @@ function ProjectCard({imageSrc, projectName, date, languages, githubLink, liveLi
             </svg>
             <h5 className="text-sm tracking-tighter">GitHub</h5>
           </a>}
+          {steamLink && (
+            <>
+            <span className="text-sm tracking-tighter">|</span>
+            <a target="_blank" className="cardLink flex gap-0.5" href={steamLink}>
+              <svg width="20" height="20" viewBox="-20 -20 300 300" fill="black" className="dark:fill-white" xmlns="http://www.w3.org/2000/svg">
+                <path xmlns="http://www.w3.org/2000/svg" d="M127.778579,0 C60.4203546,0 5.24030561,52.412282 0,119.013983 L68.7236558,147.68805 C74.5451924,143.665561 81.5845466,141.322185 89.1497766,141.322185 C89.8324924,141.322185 90.5059824,141.340637 91.1702465,141.377541 L121.735621,96.668877 L121.735621,96.0415165 C121.735621,69.1388208 143.425688,47.2457835 170.088511,47.2457835 C196.751333,47.2457835 218.441401,69.1388208 218.441401,96.0415165 C218.441401,122.944212 196.751333,144.846475 170.088511,144.846475 C169.719475,144.846475 169.359666,144.83725 168.99063,144.828024 L125.398299,176.205276 C125.425977,176.786507 125.444428,177.367738 125.444428,177.939743 C125.444428,198.144443 109.160732,214.575753 89.1497766,214.575753 C71.5836817,214.575753 56.8868387,201.917832 53.5655182,185.163615 L4.40997549,164.654462 C19.6326942,218.967277 69.0834655,258.786219 127.778579,258.786219 C198.596511,258.786219 256,200.847629 256,129.393109 C256,57.9293643 198.596511,0 127.778579,0 Z M80.3519677,196.332478 L64.6033732,189.763644 C67.389592,195.63131 72.2239585,200.539484 78.6359521,203.233444 C92.4932392,209.064206 108.472481,202.430791 114.247888,188.435116 C117.043333,181.663313 117.061785,174.190342 114.294018,167.400086 C111.526251,160.609831 106.295171,155.31417 99.5879487,152.491048 C92.9176301,149.695603 85.7767911,149.797088 79.5031858,152.186594 L95.777656,158.976849 C105.999942,163.276114 110.834309,175.122157 106.571948,185.436702 C102.318812,195.751247 90.574254,200.631743 80.3519677,196.332478 Z M202.30901,96.0424391 C202.30901,78.1165345 187.85204,63.5211763 170.092201,63.5211763 C152.323137,63.5211763 137.866167,78.1165345 137.866167,96.0424391 C137.866167,113.968344 152.323137,128.554476 170.092201,128.554476 C187.85204,128.554476 202.30901,113.968344 202.30901,96.0424391 Z M145.938821,95.9870838 C145.938821,82.4988323 156.779242,71.5661525 170.138331,71.5661525 C183.506646,71.5661525 194.347066,82.4988323 194.347066,95.9870838 C194.347066,109.475335 183.506646,120.408015 170.138331,120.408015 C156.779242,120.408015 145.938821,109.475335 145.938821,95.9870838 Z"></path>
+              </svg>
+              <h5 className="text-sm tracking-tighter">Steam</h5>
+            </a>
+            </>
+          )}
           {liveLink &&
           <>
             <span className="text-sm tracking-tighter">|</span>
@@ -190,6 +201,46 @@ export function GustGridVulkanProjectCard(){
       githubLink="https://github.com/josephHelfenbein/gustgrid-vulkan"
       description="A real-time visualization tool of PC airflow and thermal dynamics re-engineered with C++ and Vulkan. This Vulkan port replaces the original OpenGL renderer and translates all CUDA kernels into Vulkan compute shaders, running cross-platform on macOS (via MoltenVK), Linux, and Windows across NVIDIA, AMD, Intel, and Apple Silicon GPUs."
       previewVideo="./gustgrid-vulkan-clip.mp4"
+    />
+  );
+}
+export function NeuroPBRProjectCard(){
+  return (
+    <ProjectCard
+      imageSrc="./neuropbr.png"
+      projectName="NeuroPBR"
+      date="October 2025 - December 2025"
+      languages={[
+        "https://img.shields.io/badge/c++-00599C?logo=cplusplus&style=for-the-badge&logoColor=white",
+        "https://img.shields.io/badge/cuda-76B900?logo=nvidia&style=for-the-badge&logoColor=white",
+        "https://img.shields.io/badge/python-3776AB?logo=python&style=for-the-badge&logoColor=white",
+        "https://img.shields.io/badge/pytorch-EE4C2C?logo=pytorch&style=for-the-badge&logoColor=white",
+        "https://img.shields.io/badge/objective%20c++-6866fb?logo=cplusplus&style=for-the-badge&logoColor=white",
+        "https://img.shields.io/badge/metal-0DBF8D.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB3aWR0aD0iNzIwcHgiIGhlaWdodD0iNzIwcHgiIHZpZXdCb3g9IjEyMCAxMjAgNTUwIDU1MCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4KICAgICAgICAgICAgPHBvbHlnb24gZmlsbD0iI2ZmZmZmZiIgcG9pbnRzPSIxNDEgMTMyIDMzNCAzNjggMzM0IDE5NSA2NTEgNTQ1IDU2OSA1NDUgMzk4IDM2NCAzOTYgNTQ1IDIwNSAzMDkgMjA1IDU0NSAxNDEgNTQ1Ii8+Cjwvc3ZnPg==&logoColor=white&style=for-the-badge",
+        "https://img.shields.io/badge/swift-FA7343?logo=swift&style=for-the-badge&logoColor=white",
+        "https://img.shields.io/badge/flutter-02569B?logo=flutter&style=for-the-badge&logoColor=white"
+      ]}
+      githubLink="https://github.com/josephHelfenbein/NeuroPBR"
+      description="Converts three iPhone photos into PBR materials, powered by a fully GPU-accelerated pipeline. It uses a custom CUDA renderer for synthetic training data, a multi-view ResNet50/ViT-UNet teacher model for detailed material reconstruction, and a distilled FP16 MobileNetV3/ViT-UNet student optimized for the Apple Neural Engine. The iOS app delivers real-time on-device inference with a Metal real-time 3D previewer."
+      previewImg="./neuropbr-img.jpg"
+    />
+  );
+}
+export function RindProjectCard(){
+  return (
+    <ProjectCard
+      imageSrc="./rind.png"
+      projectName="Rind"
+      date="November 2025 - June 2026"
+      languages={[
+        "https://img.shields.io/badge/c++-00599C?logo=cplusplus&style=for-the-badge&logoColor=white",
+        "https://img.shields.io/badge/vulkan-A41E22?logo=vulkan&style=for-the-badge&logoColor=white&logoSize=auto",
+        "https://img.shields.io/badge/ispc-0071C5?logo=intel&style=for-the-badge&logoColor=white&logoSize=auto"
+      ]}
+      githubLink="https://github.com/josephHelfenbein/rind"
+      steamLink="https://store.steampowered.com/app/4412940/Rind/"
+      description="A robot shooter game and the custom C++/Vulkan engine it runs on. The engine is a deferred PBR renderer with a multi-queue asynchronous render graph, featuring spherical-harmonic global illumination, PCSS soft shadows, screen-space reflections, and ray-marched volumetrics, with CPU hot paths accelerated by multi-target ISPC SIMD kernels, a spatial hash grid for colliders, and a thread pool. It runs cross-platform on Windows, macOS (via MoltenVK), and Linux, and additionally ships as a reusable engine library."
+      previewVideo="./rind-clip.mp4"
     />
   );
 }
@@ -852,13 +903,17 @@ export function GoogleProjectCard( ){
               <h3 className="text-lg md:text-xl font-semibold tracking-tighter">Google</h3>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm md:text-base tracking-tighter">Incoming Software Engineer Intern</h3>
-              <h5 className="text-xs md:text-sm tracking-tighter">June 2026 - August 2026</h5>
+              <h3 className="text-sm md:text-base tracking-tighter">Software Engineer Intern</h3>
+              <h5 className="text-xs md:text-sm tracking-tighter">May 2026 - August 2026</h5>
             </div>
+          </div>
+          <div className="flex flex-wrap items-start justify-start gap-1 pt-2 pb-3">
+          <img className="h-5" src="https://img.shields.io/badge/c++-00599C?logo=cplusplus&style=for-the-badge&logoColor=white" />
+          <img className="h-5" src="https://img.shields.io/badge/protobuf-4081ec.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iNTEyIiB3aWR0aD0iNTEyIiB2aWV3Qm94PSIxMCAwIDM5MCAzMDAiIGZpbGw9IndoaXRlIj48cGF0aCBkPSJtNTggODEgMzMtNDVoOTBsLTc4IDEwNWgtNDV6IiAvPjxwYXRoIGQ9Im0zMDIgMTM2aDQ3djYxbC0zNCA0NGgtODh6IiAvPjxwYXRoIGQ9Im0xOSAxMzljMC01LjQxNTEgMC4wOTY3Mi01LjQ1NCAzOS01OGwxMjMgMTYwaC04OGMtNzMuOTU1LTk1Ljc2NC03NC05NS44NzgtNzQtMTAyeiIgLz48cGF0aCBkPSJtMjI3IDM2aDg3YzcyLjggOTUuMTE4IDc1Ljk0OSA5OC42MzUgNzYgMTAzIDAuMDUxMyA0LjM2NDUtMC42MzUzOSA2LjM2MjItNDEgNTh6IiAvPjwvc3ZnPg==&style=for-the-badge&logoColor=white&logoSize=auto" />
           </div>
         <div className="block h-full rounded-lg md:pl-5">
             <div className="p-3 flex flex-col text-xs md:text-sm font-medium text-gray-900 dark:text-gray-100 gap-y-1">
-              High-Performance Networking & RDMA Systems
+              High-Performance Networking & Kernel-Bypass Systems
             </div>
         </div>
       </article>
@@ -883,7 +938,7 @@ export function HubSpotProjectCard( ){
           <img className="h-5" src="https://img.shields.io/badge/java-5382A1.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB3aWR0aD0iMzUwcHgiIGhlaWdodD0iMzUwcHgiIHZpZXdCb3g9IjAgMCAyNTYgMzQ2IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik04Mi41NTM5NDkxLDI2Ny40NzI1MjQgQzgyLjU1Mzk0OTEsMjY3LjQ3MjUyNCA2OS4zNTU1MiwyNzUuMTQ3ODY5IDkxLjk0NjgyMTgsMjc3Ljc0NTEwNSBDMTE5LjMxNTU0OSwyODAuODY3Mzc1IDEzMy4zMDMzODksMjgwLjQxOTYwNyAxNjMuNDYzOTEzLDI3NC43MTEyNzMgQzE2My40NjM5MTMsMjc0LjcxMTI3MyAxNzEuMzkzMzk2LDI3OS42ODMyNTggMTgyLjQ2NzQ5MSwyODMuOTg5NjQ0IEMxMTQuODU1NTY0LDMxMi45NjY5ODIgMjkuNDQ4Mzc4MiwyODIuMzExMjE1IDgyLjU1Mzk0OTEsMjY3LjQ3MjUyNCIvPjxwYXRoIGQ9Ik03NC4yOTIxMzA5LDIyOS42NTg5OTYgQzc0LjI5MjEzMDksMjI5LjY1ODk5NiA1OS40ODg4MTQ1LDI0MC42MTY3MjcgODIuMDk2ODcyNywyNDIuOTU1MTcxIEMxMTEuMzMzMDA0LDI0NS45NzEzMTYgMTM0LjQyMTQxMSwyNDYuMjE4MDA3IDE3NC4zNzMyMzYsMjM4LjUyNDk3NSBDMTc0LjM3MzIzNiwyMzguNTI0OTc1IDE3OS44OTkxMTMsMjQ0LjEyNzE4NSAxODguNTg4MjE4LDI0Ny4xOTA4MDcgQzEwNi44NDEzNjcsMjcxLjA5NDY5MSAxNS43OTAwOCwyNDkuMDc1ODk4IDc0LjI5MjEzMDksMjI5LjY1ODk5NiIvPjxwYXRoIGQ9Ik0xNDMuOTQxODE4LDE2NS41MTQ3MDUgQzE2MC42MDEzNjcsMTg0LjY5NTE1NiAxMzkuNTY0Njg0LDIwMS45NTUxNDIgMTM5LjU2NDY4NCwyMDEuOTU1MTQyIEMxMzkuNTY0Njg0LDIwMS45NTUxNDIgMTgxLjg2NjEyNCwxODAuMTE3ODc2IDE2Mi40Mzg5ODIsMTUyLjc3MjQyMiBDMTQ0LjI5NDYzMywxMjcuMjcxMDk4IDEzMC4zODAzMzUsMTE0LjYwMDQ5NSAyMDUuNzA2NzA1LDcwLjkxMzg2MTggQzIwNS43MDY3MDUsNzAuOTEzODYxOCA4Ny40NjkxNDkxLDEwMC40NDQxNiAxNDMuOTQxODE4LDE2NS41MTQ3MDUiLz48cGF0aCBkPSJNMjMzLjM2NDAxNSwyOTUuNDQxNjg3IEMyMzMuMzY0MDE1LDI5NS40NDE2ODcgMjQzLjEzMTExMywzMDMuNDg5Mzk2IDIyMi42MDczNiwzMDkuNzE1MzE2IEMxODMuNTgwODU4LDMyMS41Mzc4NjIgNjAuMTc0ODk0NSwzMjUuMTA3ODk4IDI1Ljg5MzIzNjQsMzEwLjE4NjM1NiBDMTMuNTY5ODYxOCwzMDQuODI1MjUxIDM2LjY3OTY4LDI5Ny4zODU0MjUgNDMuOTQ5MTQ5MSwyOTUuODI0MjkxIEM1MS41MzA0NzI3LDI5NC4xODAzMDUgNTUuODYyOTIzNiwyOTQuNDg2NTc1IDU1Ljg2MjkyMzYsMjk0LjQ4NjU3NSBDNDIuMTU4MDgsMjg0LjgzMjExNiAtMzIuNzE5NTkyNywzMTMuNDQzNjA3IDE3LjgyODc3MDksMzIxLjYzNzQ2OSBDMTU1LjY4MTUxMywzNDMuOTkzMjUxIDI2OS4xMjExNjQsMzExLjU3MDYxOCAyMzMuMzY0MDE1LDI5NS40NDE2ODciLz48cGF0aCBkPSJNODguOTAwODg3MywxOTAuNDc5ODI1IEM4OC45MDA4ODczLDE5MC40Nzk4MjUgMjYuMTI4NzU2NCwyMDUuMzg5MjY1IDY2LjY3MTcwOTEsMjEwLjgwMzQzMyBDODMuNzkwMTk2NCwyMTMuMDk1MzMxIDExNy45MTU0NjIsMjEyLjU3NjgxNSAxNDkuNzAyMjg0LDIwOS45MTM0ODQgQzE3NS42ODAyMzMsMjA3LjcyMjEyNCAyMDEuNzY1MjM2LDIwMy4wNjI5MjQgMjAxLjc2NTIzNiwyMDMuMDYyOTI0IEMyMDEuNzY1MjM2LDIwMy4wNjI5MjQgMTkyLjYwNTA5MSwyMDYuOTg1Nzc1IDE4NS45Nzc5NDksMjExLjUxMDkyNCBDMTIyLjIzMzk0OSwyMjguMjc1NjY1IC0wLjkwNzYzNjM2NCwyMjAuNDc2NTA5IDM0LjU0MzI0MzYsMjAzLjMyODIzMyBDNjQuNTI0MTAxOCwxODguODM1ODQgODguOTAwODg3MywxOTAuNDc5ODI1IDg4LjkwMDg4NzMsMTkwLjQ3OTgyNSIvPjxwYXRoIGQ9Ik0yMDEuNTA2NDQ0LDI1My40MjIzMTMgQzI2Ni4zMDUxNjQsMjE5Ljc1MDQgMjM2LjM0NDc4NSwxODcuMzkyIDIxNS40MzI4NDQsMTkxLjc1MTQ0NyBDMjEwLjMwNzI1OCwxOTIuODE4MjY5IDIwOC4wMjE4NzYsMTkzLjc0MjY2MiAyMDguMDIxODc2LDE5My43NDI2NjIgQzIwOC4wMjE4NzYsMTkzLjc0MjY2MiAyMDkuOTI0NjU1LDE5MC43NjE4OTEgMjEzLjU1ODkyNCwxODkuNDcxNjUxIEMyNTQuOTI5NDU1LDE3NC45MjcxMjcgMjg2Ljc0NjA2NSwyMzIuMzY4ODczIDIwMC4yMDQxMDIsMjU1LjExOTM2IEMyMDAuMjA0MTAyLDI1NS4xMjAyOTEgMjAxLjIwNjY5MSwyNTQuMjIzODI1IDIwMS41MDY0NDQsMjUzLjQyMjMxMyIvPjxwYXRoIGQ9Ik0xNjIuNDM4OTgyLDAuMzcxNDMyNzI3IEMxNjIuNDM4OTgyLDAuMzcxNDMyNzI3IDE5OC4zMjU1MjcsMzYuMjcwMDggMTI4LjQwMjE1Myw5MS40NzIwNTgyIEM3Mi4zMzA3MDU1LDEzNS43NTM1NDIgMTE1LjYxNjExNiwxNjEuMDAxNjU4IDEyOC4zNzg4OCwxODkuODQ4NjY5IEM5NS42NDkwNDczLDE2MC4zMTgzNzEgNzEuNjI5NzMwOSwxMzQuMzIyNzM1IDg3Ljc0Mzc2NzMsMTEwLjEyODQwNyBDMTExLjM5NTM3NSw3NC42MTMyOTQ1IDE3Ni45MTgzNDIsNTcuMzk0MjY5MSAxNjIuNDM4OTgyLDAuMzcxNDMyNzI3Ii8+PHBhdGggZD0iTTk1LjI2ODMwNTUsMzQ0LjY2NTM2NyBDMTU3LjQ2Njk5NiwzNDguNjQ2ODY1IDI1Mi45ODAxMzEsMzQyLjQ1NjMyIDI1NS4yNDIyNCwzMTMuMDI1NjI5IEMyNTUuMjQyMjQsMzEzLjAyNTYyOSAyNTAuODkzOTY0LDMyNC4xODI1NzUgMjAzLjgzODM3MSwzMzMuMDQyOTY3IEMxNTAuNzUwNDg3LDM0My4wMzM0ODQgODUuMjc0MDY1NSwzNDEuODY3MDU1IDQ2LjQzOTMzMDksMzM1LjQ2NDI2MiBDNDYuNDQwMjYxOCwzMzUuNDYzMzMxIDU0LjM4OTI5NDUsMzQyLjA0MzkyNyA5NS4yNjgzMDU1LDM0NC42NjUzNjciLz48L3N2Zz4=&style=for-the-badge&logoColor=white&logoSize=auto" />
           <img className="h-5" src="https://img.shields.io/badge/kafka-231F20?logo=apache%20kafka&style=for-the-badge&logoColor=white" />
           <img className="h-5" src="https://img.shields.io/badge/memcached-2a9791.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSI5MCAtMjAwIDMzMCAxIj48cGF0aCBkPSJNMTEwLjQ4OC0zNTUuNDk3Qzg1LjM0LTE5Ni4wNjIgOTguNDk3LTQ2LjggOTguNDk3LTQ2LjhoNzguNjNjLTcuNDgtMzkuODAyLTM0LjMyLTIyMS42NDItMTEuOTkzLTIyMi4yNCAxMS45NjYgMS45IDY2LjY0IDE1NC4yNjcgNjYuNjQgMTU0LjI2N3MxMi4wNC0xLjUgMjQuMTU1LTEuNSAyNC4xNiAxLjUgMjQuMTYgMS41IDU0LjY4LTE1Mi4zNyA2Ni42NC0xNTQuMjY3YzIyLjM0LjU5OC00LjUwNSAxODIuNDM4LTExLjk4IDIyMi4yNGg3OC42MzNzMTMuMTYyLTE0OS4yNzItMTItMzA4LjcwNmgtNzIuOGMtMTMuODU3LjE2Mi02Ni41OCA5Mi42My03Mi42NCA5Mi42M3MtNTguNzg0LTkyLjQ1Ny03Mi42NC05Mi42MnoiIGZpbGw9IndoaXRlIi8+PHBhdGggZD0iTTI0MC40MjItNjUuNGMwIDEwLjI3OC04LjMzMyAxOC42LTE4LjYxMiAxOC42cy0xOC42LTguMzMzLTE4LjYtMTguNiA4LjMzMy0xOC42MTIgMTguNi0xOC42MTIgMTguNjEyIDguMzMyIDE4LjYxMiAxOC42MTJ6IiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik0zMDguNjYtNjUuNGMwIDEwLjI3OC04LjMzMiAxOC42LTE4LjYgMTguNnMtMTguNi04LjMzMy0xOC42LTE4LjYgOC4zMjItMTguNjEyIDE4LjYwNC0xOC42MTIgMTguNjA0IDguMzMyIDE4LjYwNCAxOC42MTJ6IiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==&style=for-the-badge&logoColor=white&logoSize=auto" />
-          <img className="h-5" src="https://img.shields.io/badge/protocol%20buffers-4081ec.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iNTEyIiB3aWR0aD0iNTEyIiB2aWV3Qm94PSIxMCAwIDM5MCAzMDAiIGZpbGw9IndoaXRlIj48cGF0aCBkPSJtNTggODEgMzMtNDVoOTBsLTc4IDEwNWgtNDV6IiAvPjxwYXRoIGQ9Im0zMDIgMTM2aDQ3djYxbC0zNCA0NGgtODh6IiAvPjxwYXRoIGQ9Im0xOSAxMzljMC01LjQxNTEgMC4wOTY3Mi01LjQ1NCAzOS01OGwxMjMgMTYwaC04OGMtNzMuOTU1LTk1Ljc2NC03NC05NS44NzgtNzQtMTAyeiIgLz48cGF0aCBkPSJtMjI3IDM2aDg3YzcyLjggOTUuMTE4IDc1Ljk0OSA5OC42MzUgNzYgMTAzIDAuMDUxMyA0LjM2NDUtMC42MzUzOSA2LjM2MjItNDEgNTh6IiAvPjwvc3ZnPg==&style=for-the-badge&logoColor=white&logoSize=auto" />
+          <img className="h-5" src="https://img.shields.io/badge/protobuf-4081ec.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iNTEyIiB3aWR0aD0iNTEyIiB2aWV3Qm94PSIxMCAwIDM5MCAzMDAiIGZpbGw9IndoaXRlIj48cGF0aCBkPSJtNTggODEgMzMtNDVoOTBsLTc4IDEwNWgtNDV6IiAvPjxwYXRoIGQ9Im0zMDIgMTM2aDQ3djYxbC0zNCA0NGgtODh6IiAvPjxwYXRoIGQ9Im0xOSAxMzljMC01LjQxNTEgMC4wOTY3Mi01LjQ1NCAzOS01OGwxMjMgMTYwaC04OGMtNzMuOTU1LTk1Ljc2NC03NC05NS44NzgtNzQtMTAyeiIgLz48cGF0aCBkPSJtMjI3IDM2aDg3YzcyLjggOTUuMTE4IDc1Ljk0OSA5OC42MzUgNzYgMTAzIDAuMDUxMyA0LjM2NDUtMC42MzUzOSA2LjM2MjItNDEgNTh6IiAvPjwvc3ZnPg==&style=for-the-badge&logoColor=white&logoSize=auto" />
           <img className="h-5" src="https://img.shields.io/badge/grafana-F46800?logo=grafana&style=for-the-badge&logoColor=white" />
           </div>
         <div className="block h-full rounded-lg md:pl-5">
@@ -932,7 +987,7 @@ export function AuriStorProjectCard( ){
       <article className="max-w-5xl w-full">
           <div className="space-y-2 pb-2">
             <div className="flex items-center justify-start gap-2">
-              <img src="./auristor.jpg" width={32} className="rounded-lg" />
+              <img src="./auristor.png" width={32} className="rounded-lg" />
               <h3 className="text-lg md:text-xl font-semibold tracking-tighter">AuriStor, Inc.</h3>
             </div>
             <div className="flex items-center justify-between gap-2">
