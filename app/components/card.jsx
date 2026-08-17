@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import picture from '../../public/1708555168208.jpg';
+import picture from '../../public/headshot.png';
 export default function Card( ){
     return (
       <div>
@@ -9,10 +9,8 @@ export default function Card( ){
                 <div className="flex justify-center sm:flex-row flex-col items-center gap-5">
                   <Image
                     alt=""
-                    width={250}
-                    height={250}
                     src={picture}
-                    className="size-32 mt-8 md:m-6 object-cover border-3 border-black"
+                    className="w-32 mt-8 md:m-6 object-cover"
                   />
                   <div className="flex flex-col items-center">
                     <h2 className="text-2xl md:text-4xl mb-4 font-semibold tracking-tighter text-black dark:text-white">Hi 👋, I'm Joseph J Helfenbein</h2>
@@ -23,8 +21,7 @@ export default function Card( ){
                 </div>
                 <hr className="my-6 border-gray-300 dark:border-gray-700" />
                 <p className="mt-5 text-xs md:text-sm font-medium text-gray-900 dark:text-gray-50">
-                 Computer Science & Physics student working on graphics and systems programming in C++ and Vulkan. 
-Building rendering engines from scratch with custom memory allocators, collision systems, and real-time simulation. Also working on CUDA kernel optimization and distributed systems. Previously built real-time esports infrastructure at EA and distributed backend systems at HubSpot. Interested in performance optimization and how hardware architecture influences software design.
+                 Computer Science & Physics student working on systems and graphics programming in C++. Building a custom Vulkan game engine with a released game on it. Spent this summer at Google on its kernel-bypass networking stack, building fast-path test synchronization and profiling infrastructure. Previously built real-time esports infrastructure at EA and distributed backend systems at HubSpot. Also work on CUDA kernel optimization and lock-free concurrency. Interested in low-latency systems, performance optimization, and how hardware shapes software design.
                 </p>
               </div>
             </article>

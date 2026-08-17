@@ -910,10 +910,11 @@ export function GoogleProjectCard( ){
           <div className="flex flex-wrap items-start justify-start gap-1 pt-2 pb-3">
           <img className="h-5" src="https://img.shields.io/badge/c++-00599C?logo=cplusplus&style=for-the-badge&logoColor=white" />
           <img className="h-5" src="https://img.shields.io/badge/protobuf-4081ec.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iNTEyIiB3aWR0aD0iNTEyIiB2aWV3Qm94PSIxMCAwIDM5MCAzMDAiIGZpbGw9IndoaXRlIj48cGF0aCBkPSJtNTggODEgMzMtNDVoOTBsLTc4IDEwNWgtNDV6IiAvPjxwYXRoIGQ9Im0zMDIgMTM2aDQ3djYxbC0zNCA0NGgtODh6IiAvPjxwYXRoIGQ9Im0xOSAxMzljMC01LjQxNTEgMC4wOTY3Mi01LjQ1NCAzOS01OGwxMjMgMTYwaC04OGMtNzMuOTU1LTk1Ljc2NC03NC05NS44NzgtNzQtMTAyeiIgLz48cGF0aCBkPSJtMjI3IDM2aDg3YzcyLjggOTUuMTE4IDc1Ljk0OSA5OC42MzUgNzYgMTAzIDAuMDUxMyA0LjM2NDUtMC42MzUzOSA2LjM2MjItNDEgNTh6IiAvPjwvc3ZnPg==&style=for-the-badge&logoColor=white&logoSize=auto" />
+          <img className="h-5" src="https://img.shields.io/badge/bazel-43A047?logo=bazel&style=for-the-badge&logoColor=white&logoSize=auto" />
           </div>
         <div className="block h-full rounded-lg md:pl-5">
             <div className="p-3 flex flex-col text-xs md:text-sm font-medium text-gray-900 dark:text-gray-100 gap-y-1">
-              High-Performance Networking & Kernel-Bypass Systems
+              Host Networking team, built deterministic test synchronization, fast-path profiling, and latency micro-optimizations for Google's kernel-bypass networking stack
             </div>
         </div>
       </article>
