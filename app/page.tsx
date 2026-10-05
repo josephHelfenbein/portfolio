@@ -31,8 +31,8 @@ export default function Page() {
       <IntroCard />
       
       <div className='flex flex-col justify-center items-center mb-24 mt-12'>
-        <LabelItem label={"Work Experience"} />
-        <div className='max-w-5xl backdrop-blur-lg p-4 shadow-lg rounded-xl'>
+        <div className='max-w-5xl backdrop-blur-lg p-4 shadow-lg rounded-xl dark:outline-1 dark:outline dark:outline-slate-800'>
+          <LabelItem label={"Work Experience"} />
           <NVIDIAProjectCard />
           <GoogleProjectCard />
           <HubSpotProjectCard />

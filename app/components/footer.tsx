@@ -53,7 +53,7 @@ function EmailIcon(){
 }
 export default function Footer() {
   return (
-    <footer className="mb-16 selectionsFooter">
+    <footer className="mb-8 selectionsFooter">
       <ul className="text-xs sm:text-sm md:text-base mt-6 md:mt-8 flex text-gray-700 dark:text-gray-300 flex-row space-x-4 space-y-0 ">
         <li>
           <a
